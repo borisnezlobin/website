@@ -29,6 +29,7 @@ const TopBar: React.FC = () => {
 
   return (
     <div
+      data-nosnippet
       className={`w-full fixed z-20 top-0 left-0 px-4 print:hidden h-12 transition-all duration-300
         ${blurBackground ? "backdrop-blur-md" : "bg-light-background dark:bg-dark-background"}
         ${

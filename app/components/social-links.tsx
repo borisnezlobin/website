@@ -4,6 +4,7 @@ import {
     XLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import type { IconWeight } from "@phosphor-icons/react/dist/lib/types";
+import { SOCIAL_PROFILES } from "@/app/lib/social-profiles";
 
 const defaultIconClass =
   "w-6 h-6 text-muted dark:text-muted-dark transition duration-100";
@@ -11,7 +12,7 @@ const defaultIconClass =
 const links = [
     {
         icon: GithubLogo,
-        href: "https://github.com/borisnezlobin",
+        href: SOCIAL_PROFILES.github,
         weight: "regular",
         title: "View my code at your own risk",
         color: "hover:text-[#333333] hover:dark:text-[#fafafa]",
@@ -19,14 +20,14 @@ const links = [
     {
         icon: XLogo,
         weight: "regular",
-        href: "https://twitter.com/b_nezlobin",
+        href: SOCIAL_PROFILES.x,
         title: "Incidentally similar to the blackboard bold capital X",
         color: "hover:text-[#1c9cea] dark:hover:text-[#1c9cea]",
     },
     {
         icon: LinkedinLogo,
         weight: "regular",
-        href: "https://www.linkedin.com/in/borisnezlobin/",
+        href: SOCIAL_PROFILES.linkedin,
         title: "If for some reason you want to hire me (I wouldn't be against it)",
         color: "hover:text-[#0077b5] dark:hover:text-[#0077b5]",
     },

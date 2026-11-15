@@ -12,6 +12,12 @@ const PARAM_TO_CATEGORY: Record<string, ArticleCategory> = {
     personal: "PERSONAL",
 };
 
+export const CATEGORY_LABELS: Record<ArticleCategory, string> = {
+    TECHNICAL: "Technical",
+    CREATIVE: "Creative",
+    PERSONAL: "Personal",
+};
+
 // ?category= param → category enum, falling back to the default for anything unrecognised.
 export const paramToCategory = (param?: string | null): ArticleCategory =>
     PARAM_TO_CATEGORY[(param ?? "").toLowerCase()] ?? DEFAULT_CATEGORY;

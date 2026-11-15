@@ -4,7 +4,7 @@ import { getNoteSections, getHTMLNoteSections } from "../../getNoteSections";
 import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon, ListIcon } from "@phosphor-icons/react/dist/ssr";
 import getMetadata from "@/app/lib/metadata";
-import NotFoundPage from "@/app/components/not-found-page";
+import { notFound } from "next/navigation";
 import BackToRouteLink from "@/app/components/back-to-route";
 import getNoteMdxPath, { getNoteHTMLPath } from "@/app/utils/get-note-mdx-path";
 import { getNote, getNotes } from "@/app/lib/db-caches";
@@ -66,11 +66,7 @@ const SectionPage = async ({ params }: { params: Promise<{ slug: string, section
     const { slug, section } = await params;
     const note = await getNote(slug);
 
-    if (!note) {
-        return (
-            <NotFoundPage title="Notes not found." />
-        )
-    }
+    if (!note) notFound();
 
     const configDirectory = getNoteHTMLPath(note.slug);
     const content = readFileSync(configDirectory, "utf-8");
@@ -78,11 +74,7 @@ const SectionPage = async ({ params }: { params: Promise<{ slug: string, section
 
     const sectionIndex = sections.findIndex((sect) => sect.slug === section);
 
-    if (sectionIndex === -1) {
-        return (
-            <NotFoundPage title={`Section of ${note.title} not found.`} />
-        )
-    }
+    if (sectionIndex === -1) notFound();
 
     let sect = sections[sectionIndex];
     const isDraft = note.slug.includes("draft-") || sect.slug.includes("draft-");

@@ -11,9 +11,12 @@ import { ArtistSection } from "@/app/components/landing/sections/artist-section"
 import { WhaleBand, WhaleClimb } from "@/app/components/whales/whale-band";
 import { getBlogs, getPhotographs } from "@/app/lib/db-caches";
 import getMetadata from "@/app/lib/metadata";
+import { homeJsonLd } from "@/app/lib/structured-data";
+import { JsonLd } from "@/app/components/json-ld";
 import Link from "next/link";
 
 export const metadata = getMetadata({
+    description: "I'm Boris Nezlobin, a student at UC Berkeley studying Applied Mathematics and IEOR. I write essays and short stories, build software and robots, and take photographs.",
     video: { path: "/link-preview/home.mp4", poster: "/link-preview/home.jpg", width: 1200, height: 630 },
 });
 
@@ -32,6 +35,7 @@ export default async function Home() {
 
     return (
         <>
+            <JsonLd data={homeJsonLd()} />
             <div className="hidden md:block">
                 <BoidBackground />
             </div>

@@ -1,5 +1,5 @@
-import NotFoundPage from "@/app/components/not-found-page";
 import db from "@/app/lib/db";
+import { JsonLd } from "@/app/components/json-ld";
 import {
     ArticleImageBg,
     TweetArticleButton,
@@ -19,7 +19,7 @@ import { existsSync, readFileSync } from "fs";
 import { formatDateWithOrdinal } from "@/app/utils/format-date";
 import { Metadata } from "next";
 import { ViewCounter } from "./view-counter";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { WritingBackLink } from "./writing-back-link";
 import { articleJsonLd, articleMetadata } from "./article-seo";
 
@@ -43,62 +43,63 @@ export async function generateStaticParams() {
     return posts.map((post) => ({ params: { slug: post.slug } }));
 }
 
+async function redirectToDraftUrl(slug: string, existingUid: string | null): Promise<never> {
+    let uid = existingUid;
+    if (!uid) {
+        uid = Math.random().toString(36).slice(2, 8);
+        await db.article.update({ where: { slug }, data: { draftUid: uid } });
+    }
+    redirect(`/writing/${slug}-${uid}`);
+}
+
+async function findDraftByUidSuffix(urlSlug: string) {
+    const lastDash = urlSlug.lastIndexOf("-");
+    if (lastDash === -1) return null;
+
+    const baseSlug = urlSlug.slice(0, lastDash);
+    const uid = urlSlug.slice(lastDash + 1);
+    const draft = await db.article.findFirst({ where: { slug: baseSlug, draftUid: uid } });
+    if (draft && !draft.isDraft) redirect(`/writing/${baseSlug}`);
+    return draft;
+}
+
+async function redirectLegacyPrefixedSlug(urlSlug: string) {
+    const cleanSlug = urlSlug.replace(/^draft-/, "").replace(/^personal-/, "");
+    if (cleanSlug === urlSlug) return;
+
+    const cleanPost = await db.article.findUnique({ where: { slug: cleanSlug } });
+    if (!cleanPost) return;
+
+    const usesDraftUrl = cleanPost.isDraft && cleanPost.draftUid;
+    redirect(usesDraftUrl ? `/writing/${cleanSlug}-${cleanPost.draftUid}` : `/writing/${cleanSlug}`);
+}
+
+async function readArticleBody(slug: string, remoteURL: string | null) {
+    if (remoteURL) return (await fetch(remoteURL)).text();
+
+    const localPath = getBlogHTMLPath(slug);
+    return existsSync(localPath) ? readFileSync(localPath, "utf-8") : "";
+}
+
+async function findArticleForSlug(urlSlug: string) {
+    const published = await getBlog(urlSlug);
+    if (published?.isDraft) await redirectToDraftUrl(urlSlug, published.draftUid);
+    if (published) return published;
+
+    const draft = await findDraftByUidSuffix(urlSlug);
+    if (draft) return draft;
+
+    await redirectLegacyPrefixedSlug(urlSlug);
+    console.log(`Blog post ${urlSlug} not found`);
+    notFound();
+}
+
 async function getDataForSlug(urlSlug: string) {
     console.log("Getting blog post", urlSlug);
 
-    let blogPost = await getBlog(urlSlug);
-    if (blogPost?.isDraft) {
-        let uid = blogPost.draftUid;
-        if (!uid) {
-            uid = Math.random().toString(36).slice(2, 8);
-            await db.article.update({ where: { slug: urlSlug }, data: { draftUid: uid } });
-        }
-        redirect(`/writing/${urlSlug}-${uid}`);
-    }
-
-    if (!blogPost) {
-        const lastDash = urlSlug.lastIndexOf("-");
-        if (lastDash !== -1) {
-            const baseSlug = urlSlug.slice(0, lastDash);
-            const uid = urlSlug.slice(lastDash + 1);
-            const draft = await db.article.findFirst({
-                where: { slug: baseSlug, draftUid: uid },
-            });
-            if (draft) {
-                if (!draft.isDraft) redirect(`/writing/${baseSlug}`);
-                blogPost = draft;
-            }
-        }
-    }
-
-    if (!blogPost) {
-        const cleanSlug = urlSlug.replace(/^draft-/, "").replace(/^personal-/, "");
-        if (cleanSlug !== urlSlug) {
-            const cleanPost = await db.article.findUnique({ where: { slug: cleanSlug } });
-            if (cleanPost) {
-                const target = cleanPost.isDraft && cleanPost.draftUid
-                    ? `/writing/${cleanSlug}-${cleanPost.draftUid}`
-                    : `/writing/${cleanSlug}`;
-                redirect(target);
-            }
-        }
-    }
-
-    if (!blogPost) {
-        console.log(`Blog post ${urlSlug} not found`);
-        return { notFound: true };
-    }
-
+    const blogPost = await findArticleForSlug(urlSlug);
     const similarPosts = await getSimilarPosts(blogPost.slug);
-
-    const localPath = getBlogHTMLPath(blogPost.slug);
-    let content = "";
-    if (blogPost.remoteURL) {
-        content = await (await fetch(blogPost.remoteURL)).text();
-    } else if (existsSync(localPath)) {
-        content = readFileSync(localPath, "utf-8");
-    }
-    blogPost.body = content;
+    blogPost.body = await readArticleBody(blogPost.slug, blogPost.remoteURL);
 
     return { post: blogPost, similarPosts };
 }
@@ -139,23 +140,17 @@ export default async function SingleBlogPage(
     console.log("Rendering blog post", slug);
     const { post, similarPosts } = await getDataForSlug(slug);
 
-    if (!post) {
-        return <NotFoundPage title="Blog post not found" />;
-    }
-    
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(post)) }}
-            />
+            <JsonLd data={articleJsonLd(post)} />
             {post.isDraft && <DraftBadge />}
             <div className={`pagepad`}>
                 {post.image && <ArticleImageBg imageUrl={post.image} />}
                 <div className="absolute top-16 left-8 z-[2]">
                     <WritingBackLink variant="link" className="gap-2 flex flex-row items-center justify-center hover:underline hover:text-primary dark:hover:text-primary-dark" text="All articles" />
                 </div>
-                
+
+                <article className="contents">
                 <div className={`flex flex-col ${post.image ? "min-h-screen relative -top-20" : "relative left-1/2 w-screen -translate-x-1/2 -mt-8 min-h-[66vh] items-center justify-end overflow-hidden pb-[5vh] print:min-h-0 print:mt-0 print:left-0 print:w-full print:translate-x-0 print:pb-0 print:justify-start"}`}>
                     {post.image && <div className="flex-grow-[0.9]"></div>}
                     {!post.image && <BlogHeroTexture />}
@@ -194,6 +189,8 @@ export default async function SingleBlogPage(
                         <BlogSidenotes />
                     </div>
                 </div>
+                </article>
+                <section data-nosnippet className="contents">
                 {post && (
                     <div className="z-[1] flex flex-row justify-start items-center gap-2 print:hidden">
                         <p className="text-muted dark:text-muted-dark">Liked this article?</p>
@@ -213,6 +210,7 @@ export default async function SingleBlogPage(
                         ))}
                     </ul>
                 </div>
+                </section>
             </div>
         </>
     );

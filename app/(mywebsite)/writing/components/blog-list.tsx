@@ -3,9 +3,18 @@
 import { Article, ArticleCategory } from "@/prisma/awooga/client";
 import BlogListItem from "./blog-list-item";
 import WritingHero from "./writing-hero";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useState, type MouseEvent } from "react";
 import { InkscapeColoredSvg } from "@/app/utils/inkscape-colored-svg";
-import { DEFAULT_CATEGORY, WRITING_CATEGORY_KEY, categoryToParam, paramToCategory, writingHref } from "../categories";
+import { CATEGORY_LABELS, DEFAULT_CATEGORY, WRITING_CATEGORY_KEY, categoryToParam, paramToCategory, writingHref } from "../categories";
+
+const CATEGORY_TABS: { value: ArticleCategory; position: string }[] = [
+    { value: "TECHNICAL", position: "rounded-l" },
+    { value: "CREATIVE", position: "relative -left-px" },
+    { value: "PERSONAL", position: "relative -left-[2px] rounded-r" },
+];
+
+const opensElsewhere = (event: MouseEvent) => event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
 
 const activeTab =
     "bg-primary dark:bg-primary-dark text-light-background dark:text-dark-background border-primary dark:border-primary-dark";
@@ -59,24 +68,22 @@ const BlogList = ({
                         className="hidden md:block absolute pointer-events-none z-10 w-[115%] translate-y-px right-0"
                         visible={flourish}
                     />
-                    <button
-                        className={`px-4 py-1 rounded-l border ${category === "TECHNICAL" ? activeTab : inactiveTab}`}
-                        onClick={() => selectCategory("TECHNICAL")}
-                    >
-                        Technical
-                    </button>
-                    <button
-                        className={`relative -left-px px-4 py-1 border ${category === "CREATIVE" ? activeTab : inactiveTab}`}
-                        onClick={() => selectCategory("CREATIVE")}
-                    >
-                        Creative
-                    </button>
-                    <button
-                        className={`relative -left-[2px] px-4 py-1 rounded-r border ${category === "PERSONAL" ? activeTab : inactiveTab}`}
-                        onClick={() => selectCategory("PERSONAL")}
-                    >
-                        Personal
-                    </button>
+                    {CATEGORY_TABS.map(({ value, position }) => (
+                        <Link
+                            key={value}
+                            href={writingHref(value)}
+                            prefetch={false}
+                            aria-current={category === value ? "page" : undefined}
+                            className={`${position} px-4 py-1 border ${category === value ? activeTab : inactiveTab}`}
+                            onClick={(event) => {
+                                if (opensElsewhere(event)) return;
+                                event.preventDefault();
+                                selectCategory(value);
+                            }}
+                        >
+                            {CATEGORY_LABELS[value]}
+                        </Link>
+                    ))}
                 </div>
             </div>
 

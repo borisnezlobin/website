@@ -12,6 +12,8 @@ import {
 import Link from "next/link";
 
 export const FOOTER_ID = "site-footer";
+const SITE_FIRST_PUBLISHED_YEAR = 2023;
+const copyrightNotice = () => `Copyright Boris Nezlobin ${SITE_FIRST_PUBLISHED_YEAR}–${new Date().getFullYear()}. All rights reserved.`;
 
 const LinkWithIcon = ({
     href,
@@ -46,7 +48,7 @@ const Footer = () => {
                 id={FOOTER_ID}
                 className="print:hidden relative z-0 max-w-6xl mx-auto mt-4 flex flex-wrap md:pl-8 pb-24 justify-start items-center py-12 border-t gap-8 border-muted dark:border-muted-dark"
             >
-                <section>
+                <section data-nosnippet>
                     <p className="pl-8 md:pl-0 text-muted dark:text-muted-dark mb-2">
                         About Me
                     </p>
@@ -69,7 +71,7 @@ const Footer = () => {
 
                 <Separator size="xlarge" className="hidden md:flex" />
 
-                <section>
+                <section data-nosnippet>
                     <p className="pl-8 md:pl-0 text-muted dark:text-muted-dark mb-2">
                         My Work
                     </p>
@@ -108,7 +110,7 @@ const Footer = () => {
 
                 <Separator size="xlarge" className="hidden md:flex" />
 
-                <section className="pl-8 md:pl-0 md:pr-8">
+                <section data-nosnippet className="pl-8 md:pl-0 md:pr-8">
                     <p className="text-muted dark:text-muted-dark mb-2">Contact Me</p>
                     <div className="flex flex-row gap-2 justify-start items-start flex-wrap text-color">
                         <SocialLinks />
@@ -116,11 +118,11 @@ const Footer = () => {
                 </section>
 
                 <p className="w-full text-muted dark:text-muted-dark text-center mt-8">
-                    Copyright Boris Nezlobin 2024. All rights reserved.
+                    <span data-nosnippet>{copyrightNotice()}</span>
                 </p>
 
                 <p className="w-full pl-8">
-                    <span className="vectra">Boris Nezlobin.</span>
+                    <span data-nosnippet className="vectra">Boris Nezlobin.</span>
                 </p>
             </footer>
 
@@ -129,7 +131,7 @@ const Footer = () => {
                     borisnezlobin.com
                 </Link>
                 <span className="text-muted dark:text-muted-dark">
-                    Copyright Boris Nezlobin 2024. All rights reserved.
+                    {copyrightNotice()}
                 </span>
             </p>
 

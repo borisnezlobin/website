@@ -13,6 +13,7 @@ const nextConfig = {
     "/api/resume": resumeRenderFiles,
     "/api/resume/**": resumeRenderFiles,
     "/resume/[slug]": resumeRenderFiles,
+    "/sitemap.xml": ["./html/notes/**"],
   },
   experimental: {
     optimizeCss: false,

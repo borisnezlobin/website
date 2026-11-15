@@ -9,6 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ query: st
         title: `Search results for "${query.slice(0, 20)}"`,
         subtitle: "Search results",
         description: `Search results for "${query}" on Boris Nezlobin's blog.`,
+        indexable: false,
     });
 }
 

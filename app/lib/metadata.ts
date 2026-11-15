@@ -15,12 +15,14 @@ const getMetadata = ({
   subtitle,
   img,
   video,
+  indexable = true,
 }: {
   title?: string;
   description?: string;
   img?: string;
   subtitle?: string;
   video?: LinkPreviewVideo;
+  indexable?: boolean;
 }) => {
   const ogUrl = img || video?.poster || (() => {
     const url = new URL("/og", CONFIG.API_URL);
@@ -34,7 +36,7 @@ const getMetadata = ({
     description: description,
     metadataBase: new URL(CONFIG.API_URL),
     robots: {
-      index: true,
+      index: indexable,
       follow: true,
     },
     icons: {
@@ -52,13 +54,13 @@ const getMetadata = ({
         },
       ],
       ...(video && { videos: previewVideo(video) }),
-      locale: "en-US",
+      locale: "en_US",
       type: "website",
     },
     twitter: {
       title: title || "Boris Nezlobin",
       card: "summary_large_image",
-      author: "@boris_nezlobin",
+      creator: "@b_nezlobin",
       images: [
         {
           url: ogUrl,

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { PHOTO_HOST } from "./app/lib/photo-host";
 
-const PHOTO_HOST = "photos.borisnezlobin.com";
 const PRIMARY_HOSTS = new Set(["borisnezlobin.com", "www.borisnezlobin.com"]);
 
 // Single-segment paths on the photo host that must NOT be treated as series
@@ -15,71 +15,53 @@ function isAssetPath(slug: string): boolean {
   return slug.includes(".");
 }
 
+// Multi-segment and reserved paths return null and resolve normally (or 404).
+function photoHostRewritePath(pathname: string): string | null {
+  if (pathname === "/") return "/photography";
+
+  const segments = pathname.split("/").filter(Boolean);
+  const [first, second] = segments;
+  if (segments.length === 2 && first === "p" && !isAssetPath(second)) return `/photography/p/${second}`;
+  if (segments.length === 1 && !isAssetPath(first) && !RESERVED_PATHS.has(first)) return `/photography/series/${first}`;
+  return null;
+}
+
+function firstSegmentAfter(pathname: string, prefix: string): string | null {
+  if (!pathname.startsWith(prefix)) return null;
+  return pathname.slice(prefix.length).split("/")[0] || null;
+}
+
+function photoHostPathFor(pathname: string): string | null {
+  const photoSlug = firstSegmentAfter(pathname, "/photography/p/");
+  if (photoSlug) return `/p/${photoSlug}`;
+
+  const seriesSlug = firstSegmentAfter(pathname, "/photography/series/");
+  if (seriesSlug) return `/${seriesSlug}`;
+
+  if (pathname.startsWith("/photography")) return pathname.replace(/^\/photography/, "") || "/";
+  return null;
+}
+
+function routePhotoHost(url: NextRequest["nextUrl"]) {
+  const rewritePath = photoHostRewritePath(url.pathname);
+  if (!rewritePath) return NextResponse.next();
+
+  const rewritten = url.clone();
+  rewritten.pathname = rewritePath;
+  return NextResponse.rewrite(rewritten);
+}
+
+function routePrimaryHost(url: NextRequest["nextUrl"]) {
+  const photoHostPath = photoHostPathFor(url.pathname);
+  if (!photoHostPath) return NextResponse.next();
+  return NextResponse.redirect(new URL(`https://${PHOTO_HOST}${photoHostPath}${url.search}`), 308);
+}
+
 export function middleware(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").toLowerCase().split(":")[0];
-  const url = request.nextUrl;
 
-  if (host === PHOTO_HOST) {
-    // photos.borisnezlobin.com/ → /photography
-    if (url.pathname === "/") {
-      const r = url.clone();
-      r.pathname = "/photography";
-      return NextResponse.rewrite(r);
-    }
-    const segments = url.pathname.split("/").filter(Boolean);
-    // photos.borisnezlobin.com/p/{slug} → /photography/p/{slug}  (single photo lightbox)
-    if (segments.length === 2 && segments[0] === "p") {
-      const photoSlug = segments[1];
-      if (photoSlug && !isAssetPath(photoSlug)) {
-        const r = url.clone();
-        r.pathname = `/photography/p/${photoSlug}`;
-        return NextResponse.rewrite(r);
-      }
-    }
-    // photos.borisnezlobin.com/{slug} → /photography/series/{slug}
-    if (segments.length === 1) {
-      const slug = segments[0];
-      if (!isAssetPath(slug) && !RESERVED_PATHS.has(slug)) {
-        const r = url.clone();
-        r.pathname = `/photography/series/${slug}`;
-        return NextResponse.rewrite(r);
-      }
-    }
-    // Multi-segment or reserved paths pass through — they'll resolve normally
-    // (or 404 if no matching route).
-  }
-
-  if (PRIMARY_HOSTS.has(host)) {
-    // borisnezlobin.com/photography/p/{slug} → photos.borisnezlobin.com/p/{slug}
-    if (url.pathname.startsWith("/photography/p/")) {
-      const slug = url.pathname.slice("/photography/p/".length).split("/")[0];
-      if (slug) {
-        return NextResponse.redirect(
-          new URL(`https://${PHOTO_HOST}/p/${slug}${url.search}`),
-          307,
-        );
-      }
-    }
-    // borisnezlobin.com/photography/series/{slug} → photos.borisnezlobin.com/{slug}
-    if (url.pathname.startsWith("/photography/series/")) {
-      const slug = url.pathname.slice("/photography/series/".length).split("/")[0];
-      if (slug) {
-        return NextResponse.redirect(
-          new URL(`https://${PHOTO_HOST}/${slug}${url.search}`),
-          307,
-        );
-      }
-    }
-    // borisnezlobin.com/photography* (anything else) → photos.borisnezlobin.com/*
-    if (url.pathname.startsWith("/photography")) {
-      const stripped = url.pathname.replace(/^\/photography/, "") || "/";
-      return NextResponse.redirect(
-        new URL(`https://${PHOTO_HOST}${stripped}${url.search}`),
-        307,
-      );
-    }
-  }
-
+  if (host === PHOTO_HOST) return routePhotoHost(request.nextUrl);
+  if (PRIMARY_HOSTS.has(host)) return routePrimaryHost(request.nextUrl);
   return NextResponse.next();
 }
 

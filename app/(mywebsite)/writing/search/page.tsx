@@ -8,6 +8,7 @@ export const metadata: Metadata = getMetadata({
     title: "Search Blog.",
     subtitle: "Find an article",
     description: "Search for articles on my blog.",
+    indexable: false,
 });
 
 const SearchPage = () => {

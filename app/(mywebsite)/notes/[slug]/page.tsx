@@ -3,7 +3,7 @@ import getMetadata from "@/app/lib/metadata";
 import { getNoteSections, getHTMLNoteSections } from "../getNoteSections";
 import { readFileSync } from "fs";
 import Link from "next/link";
-import NotFoundPage from "@/app/components/not-found-page";
+import { notFound } from "next/navigation";
 import BackToRouteLink from "@/app/components/back-to-route";
 import getNoteMdxPath, { getNoteHTMLPath } from "@/app/utils/get-note-mdx-path";
 import { getNote, getNotes } from "@/app/lib/db-caches";
@@ -39,11 +39,7 @@ export default async function SubjectNotesPage({ params }: { params: Promise<{ s
     const { slug } = await params;
     const note = await getNote(slug);
 
-    if (!note) {
-        return (
-            <NotFoundPage title="Notes not found." />
-        )
-    }
+    if (!note) notFound();
 
     const configDirectory = getNoteHTMLPath(note.slug);
     console.log(configDirectory);

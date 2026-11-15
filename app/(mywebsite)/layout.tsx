@@ -11,7 +11,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Theme } from "../components/theme";
 import TopBar from "../components/topbar";
 
-export const metadata = getMetadata({});
+export const metadata = { ...getMetadata({}), alternates: { canonical: "./" } };
 
 export default function RootLayout({
     children,
