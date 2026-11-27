@@ -45,7 +45,7 @@ function buildFeats(incaSteps: string): Feat[] {
             figure: "6",
             figureUnit: "prizes",
             statement: <>My team won six prizes at Cal Hacks 13. Before us, no team in Cal Hacks history had won more than three.</>,
-            link: { href: "/writing/calhacks-record", label: "Read about that night" },
+            link: { href: "/writing/calhacks-record", label: "How we did it" },
         },
     ];
 }

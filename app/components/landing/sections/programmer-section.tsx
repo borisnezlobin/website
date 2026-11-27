@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useIsVisible } from "@/app/utils/use-is-visible";
@@ -82,12 +82,12 @@ export function ProgrammerSection() {
                     <p className="mt-6 text-muted dark:text-muted-dark">
                         Currently working on{" "}
                         {currentWork.map((work, i) => (
-                            <span key={work.url}>
+                            <Fragment key={work.url}>
                                 {i > 0 && " and "}
                                 <Link href={work.url} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
                                     {work.label}
                                 </Link>
-                            </span>
+                            </Fragment>
                         ))}
                         .
                     </p>
