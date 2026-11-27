@@ -46,7 +46,7 @@ export function LoopingVideo({ item, still, active = true, showControl = true, c
                 style={style}
             />
             {showControl && (
-                <button type="button" aria-label={paused ? "Play video" : "Pause video"} className={`absolute bottom-4 left-4 ${ON_MEDIA_CONTROL}`} onClick={() => setPaused(!paused)}>
+                <button type="button" aria-label={paused ? "Play video" : "Pause video"} className={`absolute bottom-4 left-4 z-[2] ${ON_MEDIA_CONTROL}`} onClick={() => setPaused(!paused)}>
                     {paused ? <PlayIcon size={20} weight="fill" /> : <PauseIcon size={20} weight="fill" />}
                 </button>
             )}

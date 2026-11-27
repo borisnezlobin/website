@@ -70,9 +70,9 @@ const PRODUCTS: ProjectClaim = {
         {
             id: "yt-downloader",
             name: "YouTube Video Downloader",
-            tagline: "A Firefox add-on with 3,721 daily users",
+            tagline: "A Firefox add-on with 3,721 users",
             href: "https://addons.mozilla.org/en-US/firefox/addon/yt-video-downloader/",
-            body: "I wrote a Firefox add-on for downloading YouTube videos. It has 3,721 daily users.",
+            body: "I wrote a Firefox add-on for downloading YouTube videos. 3,721 people have used it.",
         },
         // {
         //     id: "siyi",

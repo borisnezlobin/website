@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useIsVisible } from "@/app/utils/use-is-visible";
 import Background from "../background";
+import { MORE_LINK } from "../link-styles";
 import { PrintCard, getPrintTransform } from "../print-card";
 import type { PrintCardPhoto } from "../print-card";
 
@@ -63,7 +64,7 @@ export function ArtistSection({ photos }: { photos: PrintCardPhoto[] }) {
             )}
 
             <div className="flex justify-center w-full mt-12 mb-20">
-                <Link href="/photography" className="text-primary font-semibold hover:underline flex items-center gap-2">
+                <Link href="/photography" className={MORE_LINK}>
                     View all photos <ArrowRightIcon weight="bold" size={14} />
                 </Link>
             </div>

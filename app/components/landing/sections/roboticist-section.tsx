@@ -5,6 +5,7 @@ import { FlagIcon, GameControllerIcon, GithubLogoIcon, UsersThreeIcon, WaveformI
 import { useIsVisible } from "@/app/utils/use-is-visible";
 import Link from "next/link";
 import { Separator } from "../../separator";
+import { TEXT_LINK } from "../link-styles";
 
 const facts = [
     {
@@ -74,7 +75,7 @@ export function RoboticistSection() {
                             <p>
                                 Team Captain
                             </p>
-                            <Link href="https://heronrobotics.vercel.app/" className="italic ml-4 md:ml-0 text-muted dark:text-muted-dark hover:underline hover:text-primary dark:hover:text-primary-dark">
+                            <Link href="https://heronrobotics.vercel.app/" className={`ml-4 md:ml-0 text-muted dark:text-muted-dark ${TEXT_LINK}`}>
                                 Heron Robotics (’25-26)
                             </Link>
                         </div>
@@ -83,7 +84,7 @@ export function RoboticistSection() {
                             <p>
                                 Software Lead + Robot Driver
                             </p>
-                            <Link href="https://kuriosityrobotics.com/" className="italic ml-4 md:ml-0 text-muted dark:text-muted-dark hover:underline hover:text-primary dark:hover:text-primary-dark">
+                            <Link href="https://kuriosityrobotics.com/" className={`ml-4 md:ml-0 text-muted dark:text-muted-dark ${TEXT_LINK}`}>
                                 Kuriosity Robotics (’22-25)
                             </Link>
                         </div>

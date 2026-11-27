@@ -4,7 +4,12 @@ import AgeNoSSR from "@/app/components/landing/age-client-wrapper";
 import { ScrollForMore } from "@/app/components/landing/scroll-for-more";
 import { Abbreviation } from "@/app/components/abbreviation";
 import { ProgrammerSection } from "@/app/components/landing/sections/programmer-section";
-import { TechIconsRow } from "@/app/components/landing/sections/tech-icons-row";
+import { LanguagesAndTools } from "@/app/components/landing/sections/languages-and-tools";
+import { DoStuffSection } from "@/app/components/landing/sections/do-stuff-section";
+import trailData from "@/app/(mywebsite)/inca/data/trail.json";
+import type { Trail } from "@/app/(mywebsite)/inca/lib/types";
+import { buildTrek } from "@/app/(mywebsite)/inca/lib/trek";
+import { intComma } from "@/app/(mywebsite)/inca/lib/chart";
 import { RoboticistSection } from "@/app/components/landing/sections/roboticist-section";
 import { WriterSection } from "@/app/components/landing/sections/writer-section";
 import { ArtistSection } from "@/app/components/landing/sections/artist-section";
@@ -14,11 +19,14 @@ import getMetadata from "@/app/lib/metadata";
 import { homeJsonLd } from "@/app/lib/structured-data";
 import { JsonLd } from "@/app/components/json-ld";
 import Link from "next/link";
+import { TEXT_LINK } from "@/app/components/landing/link-styles";
 
 export const metadata = getMetadata({
     description: "I'm Boris Nezlobin, a student at UC Berkeley studying Applied Mathematics and IEOR. I write essays and short stories, build software and robots, and take photographs.",
     video: { path: "/link-preview/home.mp4", poster: "/link-preview/home.jpg", width: 1200, height: 630 },
 });
+
+const INCA_STEPS = intComma(buildTrek(trailData as unknown as Trail).totals.totalStairs);
 
 const ENTRY_DELAY_SECONDS = { opening: 0, climb: 4, closing: 8 };
 
@@ -50,7 +58,7 @@ export default async function Home() {
                         ...and counting. I’m a student at <span className="text-[#FDB414] bg-[#002676] dark:text-[#022675] dark:bg-[#FDB414] px-2 py-1 rounded text-xs">
                             UC <span className="font-semibold text-[#FDB414] dark:text-[#022675]">Berkeley</span>
                         </span> studying Applied Mathematics &{" "}
-                            <Abbreviation label="Industrial Engineering & Operations Research">IEOR</Abbreviation>. You&rsquo;ll find me writing code, designing cool things, <Link href="/photography" className="link">taking photos</Link>,
+                            <Abbreviation label="Industrial Engineering & Operations Research">IEOR</Abbreviation>. You&rsquo;ll find me writing code, designing cool things, <Link href="/photography" className={TEXT_LINK}>taking photos</Link>,
                             or writing.
                     </p>
                 </div>
@@ -60,7 +68,8 @@ export default async function Home() {
                 </div>
 
                 <ProgrammerSection />
-                <TechIconsRow />
+                <LanguagesAndTools />
+                <DoStuffSection incaSteps={INCA_STEPS} />
 
                 <WhaleClimb style="plain" direction="up" heading="left" entryDelaySeconds={ENTRY_DELAY_SECONDS.climb}>
                     <RoboticistSection />

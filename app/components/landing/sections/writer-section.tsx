@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useIsVisible } from "@/app/utils/use-is-visible";
+import { MORE_LINK } from "../link-styles";
 
 type ArticlePreview = {
     title: string;
@@ -30,7 +31,7 @@ export function WriterSection({ articles }: { articles: ArticlePreview[] }) {
                     </h2>
                     <p className="max-w-4xl">
                         Sometimes I try to change the world—I helped reinstate multivariable calculus at my school with my writing!—and other times I
-                        write the random thoughts I’ve got. I’m currently exploring creative writing in my free time :)
+                        write the random thoughts I’ve got.
                     </p>
                 </div>
 
@@ -63,15 +64,9 @@ export function WriterSection({ articles }: { articles: ArticlePreview[] }) {
                     ))}
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-10">
-                    <Link href="/writing" className="text-primary font-semibold hover:underline flex items-center gap-2">
-                        See all articles <ArrowRightIcon weight="bold" size={14} />
-                    </Link>
-                    <Link href="/write" className="text-muted dark:text-muted-dark hover:text-primary transition-colors duration-200 flex items-center gap-2 text-sm sm:text-base">
-                        Wrisk, the free tool I made to help me write faster
-                        <ArrowRightIcon weight="bold" size={14} className="flex-shrink-0" />
-                    </Link>
-                </div>
+                <Link href="/writing" className={`${MORE_LINK} self-start`}>
+                    See all articles <ArrowRightIcon weight="bold" size={14} />
+                </Link>
             </div>
         </section>
     );

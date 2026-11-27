@@ -41,7 +41,7 @@ function ChannelPill({ channel, onPreview }: { channel: Channel; onPreview: () =
             <Glyph aria-hidden="true" weight="fill" className="size-5" />
             <span className="text-inherit">{channel.name}</span>
             <ArrowUpRightIcon aria-hidden="true" weight="bold" className="size-3.5 opacity-50 transition-opacity duration-150 group-hover:opacity-100" />
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only">{channel.handle ? `, ${channel.handle}` : ""} (opens in a new tab)</span>
         </a>
     );
 }

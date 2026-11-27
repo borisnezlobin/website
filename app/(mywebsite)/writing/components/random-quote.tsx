@@ -1,8 +1,8 @@
 "use client";
 
 import { DiceFiveIcon } from "@phosphor-icons/react/dist/ssr";
-import { useEffect, useState } from "react";
 import { QuoteShader } from "./quote-shader";
+import { useQuoteBag } from "./use-quote-bag";
 
 
 const quotes = [
@@ -145,15 +145,30 @@ const quotes = [
     }, {
         text: "When I die, they’ll read this and say a genius wrote it.",
         source: "50 Cent"
+    }, {
+        text: "Reise, reise.",
+        source: "Reise, Reise, Rammstein"
+    }, {
+        text: "The early morning DJ says democracy’s a joke.",
+        source: "Comfort Eagle, CAKE"
+    }, {
+        text: "You’re sitting there thinking your thoughts.",
+        source: "Commissioning a Symphony in C, CAKE"
+    }, {
+        text: "Am I insane?",
+        source: "Fire, The Score"
+    }, {
+        text: "Half-way and one step forward.",
+        source: "Marilyn Manson"
+    }, {
+        text: "That’s me in the corner, that’s me in the spotlight.",
+        source: "Losing My Religion, R.E.M."
     }
 ];
 
 
 const RandomQuote: React.FC<{ visible?: boolean; sliced?: boolean }> = ({ visible, sliced }) => {
-    const getRandomIndex = () => Math.floor(Math.random() * quotes.length);
-    const [index, setIndex] = useState(0);
-
-    useEffect(() => setIndex(getRandomIndex()), []);
+    const [index, showNextQuote] = useQuoteBag(quotes.length);
 
     return (
         <>
@@ -171,7 +186,7 @@ const RandomQuote: React.FC<{ visible?: boolean; sliced?: boolean }> = ({ visibl
             </center>
             <div className="w-full flex items-center justify-center mb-6">
                 <p
-                    onClick={() => setIndex(getRandomIndex)}
+                    onClick={showNextQuote}
                     className="group link mt-4 cursor-pointer font-semibold justify-center"
                 >
                     <DiceFiveIcon className="group-hover:rotate-[35deg] transition-transform duration-300 text-xl group-active:scale-125" />

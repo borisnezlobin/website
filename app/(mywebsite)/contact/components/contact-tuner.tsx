@@ -18,7 +18,7 @@ export function ContactTuner() {
         <div className="flex w-full flex-col items-center">
             <TunerDisplay positionRef={positionRef} station={station} />
             <div className="mt-2 flex w-full flex-col items-center gap-8">
-                <EmailReadout onPreview={showEmail} />
+                <EmailReadout station={station} onPreview={showEmail} />
                 <ChannelLinks onPreview={setStation} onLeave={showEmail} />
                 <LocalTime />
             </div>
