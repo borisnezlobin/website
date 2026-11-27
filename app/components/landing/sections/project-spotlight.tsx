@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { PROJECT_CLAIMS } from "@/app/(mywebsite)/projects/content/claims";
-import { PROJECT_MEDIA, type ProjectMedia } from "@/app/(mywebsite)/projects/content/media";
+import { PROJECT_MEDIA, SPOTLIGHT_MEDIA, type ProjectMedia } from "@/app/(mywebsite)/projects/content/media";
 import type { ProjectEntry } from "@/app/(mywebsite)/projects/content/types";
 import { LoopingVideo } from "@/app/(mywebsite)/projects/components/looping-video";
 import { MEDIA_EDGE } from "@/app/(mywebsite)/projects/components/media-styles";
@@ -17,7 +17,7 @@ const ALL_ENTRIES = PROJECT_CLAIMS.flatMap((claim) => claim.entries);
 const SPOTLIGHT: SpotlightProject[] = SPOTLIGHT_IDS.map((id) => {
     const entry = ALL_ENTRIES.find((candidate) => candidate.id === id);
     if (!entry) throw new Error(`No project entry with id "${id}"`);
-    return { entry, media: PROJECT_MEDIA[id]?.[0] };
+    return { entry, media: SPOTLIGHT_MEDIA[id] ?? PROJECT_MEDIA[id]?.[0] };
 });
 
 export function ProjectSpotlight() {
@@ -52,7 +52,7 @@ function SpotlightCard({ project, lead = false, className }: { project: Spotligh
 
 function SpotlightMedia({ item }: { item: ProjectMedia }) {
     const reducedMotion = useReducedMotion();
-    const fill = "absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]";
+    const fill = "absolute inset-0 h-full w-full object-cover";
     return (
         <figure className={`order-first relative aspect-video w-full overflow-hidden rounded-lg bg-neutral-200 dark:bg-neutral-800 ${MEDIA_EDGE}`}>
             {item.kind === "video" ? (

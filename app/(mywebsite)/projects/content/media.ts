@@ -207,3 +207,13 @@ export const PROJECT_MEDIA: Record<string, ProjectMedia[]> = {
         image("alignminder/alignminder-search", "AlignMinder results for “stricter emissions standards”, listing related bills from Congress", 1600, 1000),
     ],
 };
+
+/** The picture a project shows on the homepage when its first gallery item doesn't suit a small card. */
+export const SPOTLIGHT_MEDIA: Partial<Record<string, ProjectMedia>> = {
+    "standard-physics": image(
+        "standard-physics/deck-title-slide",
+        "The pitch deck's title slide: Standard Physics helps small shops find and fix ADA problems before they get sued",
+        1600,
+        900,
+    ),
+};

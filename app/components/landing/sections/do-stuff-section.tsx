@@ -70,7 +70,7 @@ function FeatItem({ feat }: { feat: Feat }) {
         <>
             {feat.figure && (
                 <span className="flex items-baseline gap-3 mb-3">
-                    <span className="vectra text-6xl md:text-8xl leading-none text-primary">{feat.figure}</span>
+                    <span className="vectra text-4xl md:text-5xl leading-none text-primary">{feat.figure}</span>
                     <span className="text-muted dark:text-muted-dark">{feat.figureUnit}</span>
                 </span>
             )}
