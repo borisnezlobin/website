@@ -30,7 +30,7 @@ interface View {
   b: number;
 }
 
-export function TrekProfile({ trek }: { trek: TrekData }) {
+export function TrekProfile({ trek, description }: { trek: TrekData; description: string }) {
   const svgRef = useRef<SVGSVGElement>(null);
   const drag = useRef<{ x: number; a: number; b: number } | null>(null);
   const selDrag = useRef<number | null>(null); // start km of an in-progress measurement
@@ -221,13 +221,7 @@ export function TrekProfile({ trek }: { trek: TrekData }) {
             setHoverKm(null);
           }}
           role="img"
-          aria-label={`Elevation profile of the ${Math.round(
-            trek.totalKm,
-          )} km Inca Trail. It climbs from about ${metres(trek.profile[0].elev)} at Km 82 to ${metres(
-            trek.maxElev,
-          )} at Dead Woman’s Pass, then descends to Machu Picchu. The line reddens over the ${intComma(
-            trek.totals.totalStairs,
-          )} stone steps counted along the way.`}
+          aria-label={description}
         >
           <clipPath id="plot">
             <rect x={L} y={TOP - 4} width={PW} height={MAIN_H + 8} />
@@ -420,7 +414,7 @@ function placeLandmarks(
 ): PlacedLandmark[] {
   const inView = landmarks.filter((l) => l.km >= view.a && l.km <= view.b);
   const major = (l: TrekLandmark) =>
-    l.kind === "pass" || l.kind === "camp" || l.kind === "start" || l.kind === "end";
+    l.kind === "pass" || l.kind === "camp" || l.kind === "start" || l.kind === "end" || l.kind === "falls";
   // Place the important markers first, so they win the room.
   const order = [...inView].sort((a, b) => Number(major(b)) - Number(major(a)) || a.km - b.km);
   const taken: Box[] = [];

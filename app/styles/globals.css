@@ -40,12 +40,14 @@ body {
   font-display: swap;
 }
 
+/* A script face has no stand-in that looks or measures like it, so wait for it
+   (briefly; it is preloaded where it matters) instead of swapping. */
 @font-face {
   font-family: "vectra";
   src: url("/antro_vectra.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 .vectra {
@@ -563,4 +565,17 @@ script {
 
 .dark .whale-negative {
     filter: invert(1) hue-rotate(180deg) sepia(0.1) brightness(0.84);
+}
+
+/* The homepage hero stays hidden until its fonts and whale are ready. If the
+   script that reveals it never runs, show it anyway. Keep the delay in step
+   with FAILSAFE_MS in app/components/landing/hero/use-hero-reveal.ts. */
+[data-hero="waiting"] .hero-failsafe {
+    animation: hero-failsafe 0s linear 2.5s forwards;
+}
+
+@keyframes hero-failsafe {
+    to {
+        opacity: 1;
+    }
 }

@@ -5,7 +5,7 @@ import type { Trail } from "./lib/types";
 import type { PhotoManifest } from "./lib/photos";
 import { buildTrek } from "./lib/trek";
 import { buildFaq } from "./lib/content";
-import { intComma } from "./lib/chart";
+import { intComma, metres } from "./lib/chart";
 import { buildStairMesh } from "./lib/stairs";
 import { loadModels } from "./lib/models";
 import getMetadata from "../../lib/metadata";
@@ -39,6 +39,12 @@ function buildStairItems(): StairItem[] {
   return items;
 }
 const trek = buildTrek(trail);
+
+const PROFILE_DESCRIPTION = `Elevation profile of the ${Math.round(trek.totalKm)} km Inca Trail. It climbs from about ${metres(
+  trek.profile[0].elev,
+)} at Km 82 to ${metres(trek.maxElev)} at Dead Woman’s Pass, then descends to Machu Picchu. The line reddens over the ${intComma(
+  trek.totals.totalStairs,
+)} stone steps counted along the way.`;
 
 const SITE = "https://www.borisnezlobin.com";
 const CANONICAL = `${SITE}/inca`;
@@ -156,7 +162,7 @@ export default function IncaPage() {
           below plots the trail&rsquo;s real elevation from a GPS track and topographic data. It&rsquo;s
           grey where you walk on dirt and red where the Incas laid stone steps. Drag to move along it.
         </p>
-        <TrekProfile trek={trek} />
+        <TrekProfile trek={trek} description={PROFILE_DESCRIPTION} />
       </section>
 
       <section className="mt-16">

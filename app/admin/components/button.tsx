@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
-export type ButtonSize = "sm" | "md";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "quietDanger";
+export type ButtonSize = "sm" | "md" | "icon";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
@@ -9,14 +9,17 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   secondary:
     "bg-white text-light shadow-sm ring-1 ring-neutral-200 hover:bg-neutral-50 dark:bg-neutral-900 dark:text-dark dark:ring-neutral-800 dark:hover:bg-neutral-800",
   ghost:
-    "text-muted hover:bg-neutral-200/60 hover:text-light dark:text-muted-dark dark:hover:bg-neutral-800 dark:hover:text-dark",
+    "text-muted hover:bg-neutral-200/60 hover:text-light aria-expanded:bg-neutral-200/60 aria-expanded:text-light dark:text-muted-dark dark:hover:bg-neutral-800 dark:hover:text-dark dark:aria-expanded:bg-neutral-800 dark:aria-expanded:text-dark",
   danger:
     "bg-primary-light-bg text-primary-light hover:bg-red-100 dark:bg-primary-dark-bg dark:text-primary-dark dark:hover:bg-red-950",
+  quietDanger:
+    "text-muted hover:bg-primary-light-bg hover:text-primary-light dark:text-muted-dark dark:hover:bg-primary-dark-bg dark:hover:text-primary-dark",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: "h-8 gap-1.5 px-2.5 text-sm",
   md: "h-10 gap-2 px-4 text-sm",
+  icon: "h-10 w-10",
 };
 
 const BASE_CLASSES =

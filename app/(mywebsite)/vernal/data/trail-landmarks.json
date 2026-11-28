@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Happy Isles",
+    "km": 0.0,
+    "elev": 1229,
+    "kind": "start"
+  },
+  {
+    "name": "Vernal footbridge",
+    "km": 1.4083,
+    "elev": 1339,
+    "kind": "water"
+  },
+  {
+    "name": "Mist Trail junction",
+    "km": 1.7196,
+    "elev": 1395,
+    "kind": "waypoint"
+  },
+  {
+    "name": "Top of Vernal Fall",
+    "km": 2.357,
+    "elev": 1537,
+    "kind": "end"
+  }
+]

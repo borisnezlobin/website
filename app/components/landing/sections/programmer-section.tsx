@@ -63,52 +63,54 @@ export function ProgrammerSection() {
                     </Link>
                 </div>
 
-                <div className="flex flex-col gap-6">
-                    <h3 className="text-sm text-muted dark:text-muted-dark font-normal">
-                        Experience
-                    </h3>
-                    {experience.map((job) => (
-                        <div key={job.organization} className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                            <span className="font-bold text-lg sm:mr-4">{job.organization}</span>
-                            <div className="flex flex-wrap gap-2">
-                                {job.work.map((work) => (
-                                    <Chip key={work.label} highlight={work.highlight}>
-                                        {work.label}
-                                    </Chip>
-                                ))}
+                <div className="flex flex-col gap-12 md:gap-16">
+                    <div className="flex flex-col gap-6">
+                        <h3 className="text-sm text-muted dark:text-muted-dark font-normal">
+                            Experience
+                        </h3>
+                        {experience.map((job) => (
+                            <div key={job.organization} className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                                <span className="font-bold text-lg sm:mr-4">{job.organization}</span>
+                                <div className="flex flex-wrap gap-2">
+                                    {job.work.map((work) => (
+                                        <Chip key={work.label} highlight={work.highlight}>
+                                            {work.label}
+                                        </Chip>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
-                    ))}
-                    <p className="mt-6 text-muted dark:text-muted-dark">
-                        Currently working on{" "}
-                        {currentWork.map((work, i) => (
-                            <Fragment key={work.url}>
-                                {i > 0 && " and "}
-                                <Link href={work.url} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
-                                    {work.label}
-                                </Link>
-                            </Fragment>
                         ))}
-                        .
-                    </p>
-                </div>
+                        <p className="mt-6 text-muted dark:text-muted-dark">
+                            Currently working on{" "}
+                            {currentWork.map((work, i) => (
+                                <Fragment key={work.url}>
+                                    {i > 0 && " and "}
+                                    <Link href={work.url} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+                                        {work.label}
+                                    </Link>
+                                </Fragment>
+                            ))}
+                            .
+                        </p>
+                    </div>
 
-                <div className="flex flex-col gap-6">
-                    <h3 className="text-sm text-muted dark:text-muted-dark font-normal">
-                        Open source
-                    </h3>
-                    <HorizontalScroll>
-                        {contributions.map((c, i) => (
-                            <LandingPageBadge
-                                title={c.title}
-                                description={c.description}
-                                key={`contribution ${i}`}
-                                url={c.url}
-                                className="inline-block w-max flex-shrink-0 flex-row items-center"
-                                index={i}
-                            />
-                        ))}
-                    </HorizontalScroll>
+                    <div className="flex flex-col gap-6">
+                        <h3 className="text-sm text-muted dark:text-muted-dark font-normal">
+                            Open source
+                        </h3>
+                        <HorizontalScroll>
+                            {contributions.map((c, i) => (
+                                <LandingPageBadge
+                                    title={c.title}
+                                    description={c.description}
+                                    key={`contribution ${i}`}
+                                    url={c.url}
+                                    className="inline-block w-max flex-shrink-0 flex-row items-center"
+                                    index={i}
+                                />
+                            ))}
+                        </HorizontalScroll>
+                    </div>
                 </div>
             </div>
         </section>

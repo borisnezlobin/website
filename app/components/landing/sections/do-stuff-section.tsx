@@ -44,7 +44,7 @@ function buildFeats(incaSteps: string): Feat[] {
             id: "calhacks",
             figure: "6",
             figureUnit: "prizes",
-            statement: <>My team won six prizes at Cal Hacks 13. Before us, no team in Cal Hacks history had won more than three.</>,
+            statement: <>My team won six prizes at Cal Hacks 13, a record. Before us, no team in Cal Hacks history had won more than three.</>,
             link: { href: "/writing/calhacks-record", label: "How we did it" },
         },
     ];
@@ -70,11 +70,11 @@ function FeatItem({ feat }: { feat: Feat }) {
         <>
             {feat.figure && (
                 <span className="flex items-baseline gap-3 mb-3">
-                    <span className="vectra text-4xl md:text-5xl leading-none text-primary">{feat.figure}</span>
+                    <span className={`vectra leading-none text-primary ${figureSize(feat.figure)}`}>{feat.figure}</span>
                     <span className="text-muted dark:text-muted-dark">{feat.figureUnit}</span>
                 </span>
             )}
-            <span className="block text-xl md:text-2xl leading-snug">{feat.statement}</span>
+            <span className="block text-lg md:text-xl leading-snug">{feat.statement}</span>
         </>
     );
     if (!feat.link) return <div>{body}</div>;
@@ -87,6 +87,12 @@ function FeatItem({ feat }: { feat: Feat }) {
             </span>
         </Link>
     );
+}
+
+// A one- or two-digit figure carries far less ink than "9,862" at the same size,
+// so short figures get a size up to keep the same visual weight.
+function figureSize(figure: string) {
+    return figure.length <= 2 ? "text-5xl md:text-6xl" : "text-3xl md:text-4xl";
 }
 
 function InlineLink({ href, children }: { href: string; children: ReactNode }) {

@@ -19,6 +19,7 @@ import getMetadata from "@/app/lib/metadata";
 import { homeJsonLd } from "@/app/lib/structured-data";
 import { JsonLd } from "@/app/components/json-ld";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { TEXT_LINK } from "@/app/components/landing/link-styles";
 
 export const metadata = getMetadata({
@@ -31,6 +32,8 @@ const INCA_STEPS = intComma(buildTrek(trailData as unknown as Trail).totals.tota
 const ENTRY_DELAY_SECONDS = { opening: 0, climb: 4, closing: 8 };
 
 export default async function Home() {
+    preload("/antro_vectra.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+    preload("/charter_bold.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
     const [articles, photographs] = await Promise.all([getBlogs(), getPhotographs()]);
     const previewArticles = articles
         .filter((a) => a.category === "TECHNICAL")

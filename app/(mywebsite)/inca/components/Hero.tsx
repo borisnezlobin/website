@@ -1,7 +1,7 @@
 import type { TrekData } from "../lib/trek";
 import { intComma } from "../lib/chart";
 
-function Stat({ value, label, sub }: { value: string; label: string; sub?: string }) {
+export function Stat({ value, label, sub }: { value: string; label: string; sub?: string }) {
   return (
     <div>
       <div className="text-3xl font-bold tabular-nums md:text-4xl">{value}</div>

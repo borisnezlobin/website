@@ -73,3 +73,9 @@ export function neighbourhood(cloud: InkCloud, frame: number) {
     cache[frame] = built;
     return built;
 }
+
+/** Builds every frame's table on this thread, for small clouds made on the page that never go to the worker. */
+export function fillNeighbourhood(cloud: InkCloud) {
+    const cache = cacheFor(cloud);
+    for (let frame = 0; frame < cloud.frames; frame += 1) cache[frame] ??= buildNeighbourhood(cloud, frame);
+}

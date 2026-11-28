@@ -5,6 +5,7 @@ import useWindowSize from "@/app/utils/use-window-size";
 import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 import { DistanceField, buildDistanceField, distanceAt, gradientAt } from "./distance-field";
+import { onFlockRelease, type FlockRelease } from "./hero/hero-signal";
 
 type BoidGridType = {
     [key: string]: {
@@ -48,6 +49,9 @@ const MAX_SPEED = 400;
 const DESIRED_SPEED = 300;
 const SPEED_VARIANCE = 10; // (as a percentage)
 const NOISE = 5;
+// How much each bird leaving the whale keeps to the whale's heading versus heading straight out of its body.
+const HEADING_SHARE = 0.7;
+const SPREAD_RADIANS = 0.9;
 
 const BoidCanvas = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -66,16 +70,19 @@ const BoidCanvas = () => {
     const isPageVisibleRef = useRef<boolean>(true);
     const hasFocusRef = useRef<boolean>(true);
     
-    const initBoids = (width: number, height: number) => {
+    const flock = useRef<FlockRelease | null>(null);
+
+    const initBoids = (canvas: HTMLCanvasElement, release: FlockRelease) => {
+        const box = canvas.getBoundingClientRect();
+        const origin = { x: box.left + window.scrollX, y: box.top + window.scrollY };
         boids.current = [];
         for (let i = 0; i < NUM_BOIDS; i++) {
-            const boid = new Boid((Math.random() - 0.5) * width / 3 + width / 2, height * 0.5, i);
-            boids.current.push(boid);
+            boids.current.push(boidLeavingWhale(release, origin, i));
         }
 
         boidGrid.current = {};
         // Initialize grid population without advancing simulation
-        boids.current.forEach(boid => boid.update(boidGrid.current!, width, height, 0));
+        boids.current.forEach(boid => boid.update(boidGrid.current!, canvas.width, canvas.height, 0));
     };
 
     const shouldAnimate = () => isInViewRef.current && isPageVisibleRef.current && hasFocusRef.current;
@@ -91,11 +98,12 @@ const BoidCanvas = () => {
         const width = canvas.width;
         const height = canvas.height;
 
+        ctx.clearRect(0, 0, width, height);
+        if (!flock.current) return;
         if (!boids.current.length) {
-            initBoids(width, height);
+            initBoids(canvas, flock.current);
         }
 
-        ctx.clearRect(0, 0, width, height);
         ctx.fillStyle = resolvedTheme === 'dark' ? BIRD_COLORS.dark : BIRD_COLORS.light;
 
         refreshWhalePosition(canvas);
@@ -140,7 +148,7 @@ const BoidCanvas = () => {
         canvas.width = windowSize.width;
         canvas.height = windowSize.height;
 
-        initBoids(canvas.width, canvas.height);
+        boids.current = [];
 
         if (!whaleField.current) {
             buildDistanceField(WHALE_SOURCE)
@@ -199,6 +207,12 @@ const BoidCanvas = () => {
         window.addEventListener('focus', onFocus);
         window.addEventListener('blur', onBlur);
 
+        const stopListening = onFlockRelease((release) => {
+            flock.current = release;
+            boids.current = [];
+            maybeStart();
+        });
+
         // Start if eligible
         isPageVisibleRef.current = !document.hidden;
         hasFocusRef.current = document.hasFocus();
@@ -208,6 +222,7 @@ const BoidCanvas = () => {
         // Cleanup
         return () => {
             stop();
+            stopListening();
             observer.disconnect();
             document.removeEventListener('visibilitychange', onVisibility);
             window.removeEventListener('focus', onFocus);
@@ -223,6 +238,21 @@ const BoidCanvas = () => {
             className="absolute top-0 left-0 w-full h-full z-[5]"
         ></canvas>
     );
+}
+
+function boidLeavingWhale(release: FlockRelease, origin: { x: number; y: number }, id: number) {
+    const [px, py] = release.points[Math.floor(Math.random() * release.points.length)];
+    const outX = px - release.centre[0];
+    const outY = py - release.centre[1];
+    const outLength = Math.hypot(outX, outY) || 1;
+    const towardX = release.heading[0] * HEADING_SHARE + (outX / outLength) * (1 - HEADING_SHARE);
+    const towardY = release.heading[1] * HEADING_SHARE + (outY / outLength) * (1 - HEADING_SHARE);
+    const turn = (Math.random() - 0.5) * SPREAD_RADIANS;
+    const angle = Math.atan2(towardY, towardX) + turn;
+    const boid = new Boid(px - origin.x, py - origin.y, id);
+    boid.vx = Math.cos(angle) * boid.preferredSpeed;
+    boid.vy = Math.sin(angle) * boid.preferredSpeed;
+    return boid;
 }
 
 function locateWhale(canvas: HTMLCanvasElement, field: DistanceField | null): Obstacle | null {

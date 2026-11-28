@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import type { SeriesSummary } from "@/app/lib/photo-types";
+import { useState } from "react";
 import SeriesEditor from "./series-editor";
 import SeriesList from "./series-list";
 import type { Photo } from "./types";
-import { useAdminAuth } from "../components/admin-auth";
+import { useSeriesSummaries } from "./use-series-summaries";
 
 type EditState = "list" | { mode: "new" } | { mode: "edit"; slug: string };
 
@@ -14,25 +13,8 @@ export default function SeriesManager({
 }: {
   photos: Photo[];
 }) {
-  const { adminFetch } = useAdminAuth();
-  const [list, setList] = useState<SeriesSummary[]>([]);
-  const [loading, setLoading] = useState(false);
+  const { series: list, loading, refetch: fetchList } = useSeriesSummaries();
   const [view, setView] = useState<EditState>("list");
-
-  const fetchList = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await adminFetch("/api/admin/series");
-      const data = await res.json();
-      setList(data.series ?? []);
-    } finally {
-      setLoading(false);
-    }
-  }, [adminFetch]);
-
-  useEffect(() => {
-    fetchList();
-  }, [fetchList]);
 
   if (view !== "list") {
     return (

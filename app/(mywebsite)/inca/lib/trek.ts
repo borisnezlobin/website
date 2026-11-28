@@ -1,8 +1,8 @@
 import type { Item, StepGroup, Trail } from "./types";
 import { classifyMarker, cleanLabel, type LandmarkKind } from "./landmarks";
 import { dayTotals, trailTotals, type Totals } from "./totals";
-import profileData from "../data/trail-profile.json";
-import landmarkData from "../data/trail-landmarks.json";
+import incaProfile from "../data/trail-profile.json";
+import incaLandmarks from "../data/trail-landmarks.json";
 
 // Brings the two halves of the page together:
 //   • the real trail — a firsthand GPS track (34.3 km) sampled against 30 m topo,
@@ -49,10 +49,37 @@ export interface TrekData {
 
 // ---- walking the step data (minimum route) --------------------------------
 
-interface RawMarker {
+export interface RawMarker {
   x: number;
   name: string;
-  kind: LandmarkKind;
+  kind: string;
+}
+
+export interface TrekProfileData {
+  source: string;
+  totalKm: number;
+  ascentM: number;
+  descentM: number;
+  minElev: number;
+  maxElev: number;
+  points: number[][]; // [km, elev]
+}
+
+export interface MarkerLink {
+  test: (m: RawMarker) => boolean;
+  landmark: RegExp;
+}
+
+// Everything that makes one trail different from another: its counted steps,
+// its measured elevation line, and how its field notes map onto named places.
+export interface TrekSource {
+  trail: Trail;
+  profile: TrekProfileData;
+  landmarks: TrekLandmark[];
+  markerLinks: MarkerLink[];
+  readMarker: (raw: string) => { name: string; kind: string } | null;
+  anchorDaysToCamps: boolean;
+  countStartKm?: number; // where the first counted step sits, when the count began past the trailhead
 }
 
 const required = (g: StepGroup) => Math.max(0, g.steps - g.avoidable);
@@ -79,7 +106,7 @@ interface Walk {
   totalX: number;
 }
 
-function walkSteps(trail: Trail): Walk {
+function walkSteps(trail: Trail, readMarker: TrekSource["readMarker"]): Walk {
   const markers: RawMarker[] = [];
   const dayStartX: number[] = [];
   let x = 0;
@@ -105,8 +132,8 @@ function walkSteps(trail: Trail): Walk {
         continue;
       }
       if (it.kind === "marker" && it.marker) {
-        const name = cleanLabel(it.marker);
-        if (name) markers.push({ x, name, kind: classifyMarker(name) });
+        const read = readMarker(it.marker);
+        if (read) markers.push({ x, ...read });
       } else if (it.kind === "group" && it.group && !it.group.ambiguous) {
         stride(required(it.group));
       } else if (it.kind === "fork" && it.fork) {
@@ -134,7 +161,7 @@ interface Anchor {
 
 // Named landmarks present in both the step notes and the GPS track. The matcher
 // finds the step position of each; the km comes from the GPS landmark list.
-const NAME_LINKS: { test: (m: RawMarker) => boolean; landmark: RegExp }[] = [
+const INCA_LINKS: MarkerLink[] = [
   { test: (m) => m.kind === "pass", landmark: /dead woman/i },
   { test: (m) => /runkurakay/i.test(m.name), landmark: /^runkurakay$/i },
   { test: (m) => /sayacmarca/i.test(m.name), landmark: /sayacmarca/i },
@@ -144,24 +171,27 @@ const NAME_LINKS: { test: (m: RawMarker) => boolean; landmark: RegExp }[] = [
 ];
 
 // (stepCount → km) anchor pairs from the landmarks both halves share.
-function buildAnchors(walk: Walk, landmarks: TrekLandmark[]): Anchor[] {
-  const kmOf = (re: RegExp) => landmarks.find((l) => re.test(l.name))?.km;
-  const anchors: Anchor[] = [{ x: 0, km: 0 }];
-
-  // The three overnight camps, by day boundary, matched to the camp landmarks.
+function campAnchors(walk: Walk, landmarks: TrekLandmark[]): Anchor[] {
   const camps = landmarks.filter((l) => l.kind === "camp");
-  walk.dayStartX.forEach((x, idx) => {
-    if (idx >= 1 && camps[idx - 1]) anchors.push({ x, km: camps[idx - 1].km });
-  });
+  return walk.dayStartX.flatMap((x, idx) => (idx >= 1 && camps[idx - 1] ? [{ x, km: camps[idx - 1].km }] : []));
+}
 
-  // Named ruins / the pass.
-  for (const link of NAME_LINKS) {
+function buildAnchors(walk: Walk, source: TrekSource): Anchor[] {
+  const { landmarks, markerLinks, profile } = source;
+  const kmOf = (re: RegExp) => landmarks.find((l) => re.test(l.name))?.km;
+  const anchors: Anchor[] = [{ x: 0, km: source.countStartKm ?? 0 }];
+
+  // The overnight camps, by day boundary, matched to the camp landmarks.
+  if (source.anchorDaysToCamps) anchors.push(...campAnchors(walk, landmarks));
+
+  // Named places both the notes and the track know about.
+  for (const link of markerLinks) {
     const marker = walk.markers.find(link.test);
     const km = kmOf(link.landmark);
     if (marker && km != null) anchors.push({ x: marker.x, km });
   }
 
-  anchors.push({ x: walk.totalX, km: profileData.totalKm });
+  anchors.push({ x: walk.totalX, km: profile.totalKm });
 
   const seen = new Set<number>();
   return anchors
@@ -221,20 +251,12 @@ function distributeSteps(profile: ElevPoint[], anchors: Anchor[]): number[] {
 
 // ---- public builder --------------------------------------------------------
 
-let cached: TrekData | null = null;
+export function buildTrekFrom(source: TrekSource): TrekData {
+  const { trail, profile: profileData, landmarks } = source;
+  const profile: ElevPoint[] = profileData.points.map(([km, elev]) => ({ km, elev, steps: 0 }));
 
-export function buildTrek(trail: Trail): TrekData {
-  if (cached) return cached;
-
-  const landmarks = landmarkData as TrekLandmark[];
-  const profile: ElevPoint[] = (profileData.points as [number, number][]).map(([km, elev]) => ({
-    km,
-    elev,
-    steps: 0,
-  }));
-
-  const walk = walkSteps(trail);
-  const anchors = buildAnchors(walk, landmarks);
+  const walk = walkSteps(trail, source.readMarker);
+  const anchors = buildAnchors(walk, source);
   const seg = distributeSteps(profile, anchors);
 
   const densities: number[] = [];
@@ -248,7 +270,7 @@ export function buildTrek(trail: Trail): TrekData {
   densities.sort((a, b) => a - b);
   const maxStepsPerKm = densities[Math.floor(densities.length * 0.88)] || 1;
 
-  cached = {
+  return {
     totalKm: profileData.totalKm,
     ascentM: profileData.ascentM,
     descentM: profileData.descentM,
@@ -261,5 +283,23 @@ export function buildTrek(trail: Trail): TrekData {
     perDay: trail.days.map((day) => ({ name: day.name, totals: dayTotals(day) })),
     source: profileData.source,
   };
+}
+
+function readIncaMarker(raw: string): { name: string; kind: LandmarkKind } | null {
+  const name = cleanLabel(raw);
+  return name ? { name, kind: classifyMarker(name) } : null;
+}
+
+let cached: TrekData | null = null;
+
+export function buildTrek(trail: Trail): TrekData {
+  cached ??= buildTrekFrom({
+    trail,
+    profile: incaProfile as TrekProfileData,
+    landmarks: incaLandmarks as TrekLandmark[],
+    markerLinks: INCA_LINKS,
+    readMarker: readIncaMarker,
+    anchorDaysToCamps: true,
+  });
   return cached;
 }

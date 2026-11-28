@@ -16,7 +16,8 @@ export default function PhotographyAdminPage() {
   const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
   const [isCreating, setIsCreating] = useState(false);
 
-  const { photos, categories, loading, refetch } = useAdminFetch();
+  const library = useAdminFetch();
+  const { photos, categories, refetch } = library;
 
   if (selectedPhoto || isCreating) {
     return (
@@ -53,9 +54,7 @@ export default function PhotographyAdminPage() {
 
         {view === "photos" && (
           <PhotoList
-            photos={photos}
-            loading={loading}
-            categories={categories}
+            library={library}
             onCreate={() => {
               setSelectedPhoto(null);
               setIsCreating(true);

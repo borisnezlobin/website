@@ -20,7 +20,22 @@
         "app/(mywebsite)/scene-lab/**/*.{ts,tsx}",
         "app/(mywebsite)/writing/*/blog-sidenotes.tsx",
         "app/(mywebsite)/writing/*/sidenote.tsx",
-        "app/(mywebsite)/writing/*/footnote-dom.ts"
+        "app/(mywebsite)/writing/*/footnote-dom.ts",
+        "app/components/landing/hero/**/*.{ts,tsx}",
+        "app/components/landing/hi-im-boris.tsx",
+        "app/components/landing/boid-canvas.tsx",
+        "app/components/whales/ink/ink-mask-cloud.ts",
+        "app/components/whales/ink/ink-sketch.ts",
+        "app/api/admin/photography/**/*.ts",
+        "app/lib/photo-bulk-types.ts",
+        "app/admin/photography/page.tsx",
+        "app/admin/photography/photo-list.tsx",
+        "app/admin/photography/photo-list-item.tsx",
+        "app/admin/photography/selection-checkbox.tsx",
+        "app/admin/photography/bulk-*.{ts,tsx}",
+        "app/admin/photography/photo-count-copy.ts",
+        "app/admin/photography/series-manager.tsx",
+        "app/admin/photography/use-*.ts"
       ],
       "rules": {
         "complexity": [

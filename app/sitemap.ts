@@ -56,6 +56,7 @@ export default async function sitemap(): Promise<SitemapRoutes> {
         { url: `${SITE}/notes` },
         { url: `${SITE}/wrisk` },
         { url: `${SITE}/inca` },
+        { url: `${SITE}/vernal` },
         ...blogs.map((blog) => ({ url: `${SITE}/writing/${blog.slug}`, lastModified: blog.updatedAt })),
         ...notes,
         ...photos,
