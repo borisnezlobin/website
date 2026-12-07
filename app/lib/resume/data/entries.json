@@ -99,9 +99,9 @@
           ],
           "projectsUrl": "https://www.borisnezlobin.com/projects#standard-physics",
           "liveUrl": "https://standardphysics.app",
-          "award": "Most Production-Ready, CoreWeave hackathon",
-          "weight": 2,
-          "maxBullets": 2
+          "award": "Berkeley SkyDeck Pad-13; Most Production-Ready, CoreWeave hackathon",
+          "weight": 3,
+          "maxBullets": 3
         },
         {
           "id": "thepayments",

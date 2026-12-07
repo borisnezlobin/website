@@ -832,12 +832,30 @@
    "business"
   ],
   "priority": 1,
-  "text": "Built _Standard Physics_, which turns an iPhone LiDAR scan of a shop into a 3D model and checks it against the 2010 ADA Standards; it has scanned 40,000+ square feet of restaurants, campus buildings and homes.",
+  "text": "Built _Standard Physics_, which turns an iPhone LiDAR scan of a shop into a 3D model and checks it against the 2010 ADA Standards; it has scanned 100,000 square feet of restaurants, campus buildings and homes in 10 cities.",
   "keywords": [
    "LiDAR",
    "3D",
    "ADA compliance",
    "iOS"
+  ]
+ },
+ {
+  "id": "sp-skydeck",
+  "entry": "standard-physics",
+  "tags": [
+   "business",
+   "leadership",
+   "product",
+   "startup"
+  ],
+  "priority": 1,
+  "text": "Won Berkeley SkyDeck's Demo Day for the one spot in its Pad-13 incubator, and raised \\$6,500 in non-dilutive funding, including a \\$3,000 Ignite grant and \\$1,500 in Modal compute credits.",
+  "keywords": [
+   "SkyDeck",
+   "incubator",
+   "fundraising",
+   "startup"
   ]
  },
  {
