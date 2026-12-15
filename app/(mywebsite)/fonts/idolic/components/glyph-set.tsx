@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { DISCRETIONARY_LIGATURE, GLYPH_ROWS, LIGATURES } from "../content/specimen";
-import { StyleSwitch, type FontStyle } from "./style-switch";
+import { FONT_STYLES, StyleSwitch, type FontStyle } from "./style-switch";
 
 /**
- * idolic's character set as live text, in Regular or Italic. Pointing at, focusing or pressing a character shows
+ * idolic's character set as live text, in any of its four styles. Pointing at, focusing or pressing a character shows
  * it large beside the set, so each letter can be looked at closely.
  */
 const CHARACTERS = GLYPH_ROWS.flatMap((row) => Array.from(row));
@@ -39,12 +39,12 @@ function GlyphButton({
 
 export function GlyphSet() {
     const [shown, setShown] = useState("g");
-    const [fontStyle, setFontStyle] = useState<FontStyle>("normal");
+    const [fontStyle, setFontStyle] = useState<FontStyle>(FONT_STYLES[0].style);
     const isLigature = LIGATURES.includes(shown) || shown === DISCRETIONARY_LIGATURE;
     return (
         <div className="flex flex-col gap-6">
             <StyleSwitch value={fontStyle} onChange={setFontStyle} />
-            <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12" style={{ fontStyle }}>
+            <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12" style={fontStyle}>
                 <div
                     aria-live="polite"
                     className="flex aspect-square items-center justify-center rounded-xl bg-light-raised text-[clamp(8rem,22vw,16rem)] leading-none text-light dark:bg-dark-raised dark:text-dark md:sticky md:top-20"

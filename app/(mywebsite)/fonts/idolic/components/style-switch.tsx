@@ -1,27 +1,31 @@
-export type FontStyle = "normal" | "italic";
+import type { CSSProperties } from "react";
 
-const STYLES: { value: FontStyle; label: string }[] = [
-    { value: "normal", label: "Regular" },
-    { value: "italic", label: "Italic" },
+export type FontStyle = Pick<CSSProperties, "fontStyle" | "fontWeight">;
+
+export const FONT_STYLES: { label: string; style: FontStyle }[] = [
+    { label: "Regular", style: { fontStyle: "normal", fontWeight: 400 } },
+    { label: "Italic", style: { fontStyle: "italic", fontWeight: 400 } },
+    { label: "Bold", style: { fontStyle: "normal", fontWeight: 700 } },
+    { label: "Bold Italic", style: { fontStyle: "italic", fontWeight: 700 } },
 ];
 
-/** Regular or Italic, each label set in its own style. */
+/** One of idolic's four styles, each label set in its own style. */
 export function StyleSwitch({ value, onChange }: { value: FontStyle; onChange: (style: FontStyle) => void }) {
     return (
-        <div role="radiogroup" aria-label="Style" className="inline-flex self-start rounded-md bg-light-raised p-1 dark:bg-dark-raised">
-            {STYLES.map((style) => {
-                const selected = style.value === value;
+        <div role="radiogroup" aria-label="Style" className="inline-flex flex-wrap self-start rounded-md bg-light-raised p-1 dark:bg-dark-raised">
+            {FONT_STYLES.map(({ label, style }) => {
+                const selected = style === value;
                 return (
                     <button
-                        key={style.value}
+                        key={label}
                         type="button"
                         role="radio"
                         aria-checked={selected}
-                        onClick={() => onChange(style.value)}
-                        style={{ fontStyle: style.value }}
+                        onClick={() => onChange(style)}
+                        style={style}
                         className={`h-9 rounded px-4 text-lg outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-primary ${selected ? "bg-light-background text-primary dark:bg-dark-background" : "text-muted hover:text-light dark:text-muted-dark dark:hover:text-dark"}`}
                     >
-                        {style.label}
+                        {label}
                     </button>
                 );
             })}

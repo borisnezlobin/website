@@ -100,7 +100,7 @@ ol li:not(:is(.skibidiwrapper ol li, .skibidiwrapper ul li, .markdown-rendered o
 
 /* Text set in idolic Serif (app/lib/fonts/idolic-serif.ts). The site's base rule sets charter on every div, p and
    span, so this needs the higher specificity of :root. Letter-spacing goes back to the font's own: the base rule's
-   0.013em would misrepresent the face on its own specimen page. There is no bold, so no synthesis. */
+   0.013em would misrepresent the face on its own specimen page. Synthesis stays off so the browser never fakes a style the font lacks. */
 :root .idolic-type,
 :root .idolic-type * {
   font-family: var(--font-idolic-serif), serif;
