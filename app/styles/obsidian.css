@@ -1383,7 +1383,7 @@ body:not(.show-inline-title) .inline-title:not([data-level]) {
   scrollbar-gutter: stable;
 }
 .blog-article {
-  --blog-serif: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --blog-serif: var(--font-idolic-serif), "Iowan Old Style", "Palatino Linotype", serif;
   --blog-dropcap-color: var(--primary);
 }
 .blog-article .markdown-preview-view {
@@ -1394,7 +1394,7 @@ body:not(.show-inline-title) .inline-title:not([data-level]) {
 }
 .blog-article .markdown-preview-view :is(p, li, blockquote, h1, h2, h3, h4, h5, h6, div:not(.callout), span:not(:is(pre span, code span))) {
   font-family: var(--blog-serif);
-  letter-spacing: 0.002em;
+  letter-spacing: normal;
 }
 /* Kill widows/orphans in prose. */
 .blog-article .markdown-preview-view :is(p, li) {

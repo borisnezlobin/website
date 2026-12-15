@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Theme } from "../components/theme";
 import TopBar from "../components/topbar";
+import { idolicSerif } from "../lib/fonts/idolic-serif";
 
 export const metadata = { ...getMetadata({}), alternates: { canonical: "./" } };
 
@@ -19,16 +20,9 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className={idolicSerif.variable} suppressHydrationWarning>
             <head>
                 <link rel="alternate" type="application/rss+xml" title="Boris Nezlobin" href="/feed.xml" />
-                <link
-                    rel="preload"
-                    as="font"
-                    type="font/woff2"
-                    href="/charter_regular.woff2"
-                    crossOrigin="anonymous"
-                />
             </head>
             <body suppressHydrationWarning>
                 <Theme>

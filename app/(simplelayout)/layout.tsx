@@ -8,6 +8,7 @@ import { ThemeProvider } from 'next-themes'
 import SocialLinksBubble from "../components/social-links-bubble";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { idolicSerif } from "../lib/fonts/idolic-serif";
 
 export const metadata = getMetadata({});
 
@@ -17,16 +18,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" suppressHydrationWarning>
-            <head>
-                <link
-                    rel="preload"
-                    as="font"
-                    type="font/woff2"
-                    href="/charter_regular.woff2"
-                    crossOrigin="anonymous"
-                />
-            </head>
+        <html lang="en" className={idolicSerif.variable} suppressHydrationWarning>
             <body suppressHydrationWarning>
                 <ThemeProvider attribute="class">
                     <div className="theme-light screen:dark:theme-dark">

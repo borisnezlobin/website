@@ -17,8 +17,9 @@ export function BlogDividers() {
             canvas.style.height = "30px";
             const wrap = document.createElement("div");
             wrap.setAttribute("aria-hidden", "true");
-            wrap.style.margin = "2.4rem -3.5rem";
-            wrap.style.width = "calc(100% + 7rem)";
+            // The band bleeds 3.5rem past the text column only where the page has that much margin; on a phone
+            // the bleed would push the page wider than the screen and let it scroll sideways.
+            wrap.className = "my-[2.4rem] md:-mx-14 md:w-[calc(100%+7rem)]";
             wrap.appendChild(canvas);
             hr.replaceWith(wrap);
         });

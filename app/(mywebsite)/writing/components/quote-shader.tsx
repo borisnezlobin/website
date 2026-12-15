@@ -127,6 +127,11 @@ export function QuoteShader({ text, source, illustrated, active, className = "" 
         };
         const endPaint = (s: Sprite) => program.upload(s.tex, s.src);
         const fontPxNow = () => Math.max(8, Math.min(24, window.innerWidth * 0.03));
+        // The quote is drawn in the site's text face. next/font gives idolic Serif a generated family name, which the
+        // root layout exposes as --font-idolic-serif; the canvas reads that list and falls back to Charter.
+        const quoteFamily =
+            getComputedStyle(document.documentElement).getPropertyValue("--font-idolic-serif").trim() || "charter";
+        const quoteFont = (px: number) => `600 ${px}px ${quoteFamily}, charter, Georgia, serif`;
 
         const sprites: Sprite[] = [];
 
@@ -159,7 +164,7 @@ export function QuoteShader({ text, source, illustrated, active, className = "" 
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillStyle = c.text;
-                ctx.font = `600 ${fontPx}px charter, Georgia, serif`;
+                ctx.font = quoteFont(fontPx);
                 const lines = wrapLines(ctx, propsRef.current.text, maxWidth);
                 const cxc = lm + textSprite.cw / 2;
                 const startY = lm + textSprite.ch / 2 - (lines.length * lineHeight) / 2 + lineHeight / 2;
@@ -242,7 +247,7 @@ export function QuoteShader({ text, source, illustrated, active, className = "" 
         };
 
         let fontsReady = false;
-        document.fonts.ready.then(() => {
+        Promise.all([document.fonts.ready, document.fonts.load(quoteFont(24)).catch(() => [])]).then(() => {
             fontsReady = true;
             dirtyRef.current = true;
         });

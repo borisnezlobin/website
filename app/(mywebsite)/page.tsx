@@ -33,7 +33,6 @@ const ENTRY_DELAY_SECONDS = { opening: 0, climb: 4, closing: 8 };
 
 export default async function Home() {
     preload("/antro_vectra.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
-    preload("/charter_bold.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
     const [articles, photographs] = await Promise.all([getBlogs(), getPhotographs()]);
     const previewArticles = articles
         .filter((a) => a.category === "TECHNICAL")

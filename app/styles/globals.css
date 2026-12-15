@@ -84,13 +84,17 @@ svg, path {
   transition-timing-function: ease-in-out;
 }
 
+/* The site's text face is idolic Serif (app/lib/fonts/idolic-serif.ts, variable 400–700, roman and italic), loaded
+   by both root layouts. Charter stays as the fallback while it loads. Spacing is the font's own, and synthesis is
+   off because every weight and style the site uses is a real instance. */
 body, div:not(.callout), p, span:not(:is(pre span, code span)), h1, h2, h3, h4, h5, h6, li, blockquote {
-  font-family: "charter", serif;
+  font-family: var(--font-idolic-serif), "charter", serif;
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
   /* transition-duration: 300ms; */
   transition-timing-function: ease-in-out;
   color: var(--text-color);
-  letter-spacing: 0.013em;
+  letter-spacing: normal;
+  font-synthesis: none;
 }
 
 ol li:not(:is(.skibidiwrapper ol li, .skibidiwrapper ul li, .markdown-rendered ol li, .markdown-rendered ul li)) {
