@@ -27,6 +27,8 @@ const nextConfig = {
       // `:slug+` (one or more) rather than `:slug*` (zero or more): with `*` the
       // bare /projects matches its own rule and redirects to itself forever.
       { source: "/projects/:slug+", destination: "/projects", permanent: true },
+      // A short link to idolic's page; temporary for now, so it can point somewhere else later.
+      { source: "/idolic", destination: "/fonts/idolic", permanent: false },
     ];
   },
 };

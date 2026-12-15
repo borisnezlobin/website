@@ -1,0 +1,81 @@
+"use client";
+
+import { useState } from "react";
+import { DISCRETIONARY_LIGATURE, GLYPH_ROWS, LIGATURES } from "../content/specimen";
+import { StyleSwitch, type FontStyle } from "./style-switch";
+
+/**
+ * idolic's character set as live text, in Regular or Italic. Pointing at, focusing or pressing a character shows
+ * it large beside the set, so each letter can be looked at closely.
+ */
+const CHARACTERS = GLYPH_ROWS.flatMap((row) => Array.from(row));
+
+function GlyphButton({
+    glyph,
+    selected,
+    onSelect,
+    feature,
+}: {
+    glyph: string;
+    selected: boolean;
+    onSelect: (glyph: string) => void;
+    feature?: string;
+}) {
+    return (
+        <button
+            type="button"
+            aria-pressed={selected}
+            aria-label={`Show ${glyph} large`}
+            onMouseEnter={() => onSelect(glyph)}
+            onFocus={() => onSelect(glyph)}
+            onClick={() => onSelect(glyph)}
+            style={feature ? { fontFeatureSettings: feature } : undefined}
+            className={`flex h-11 min-w-11 items-center justify-center rounded-md px-1.5 text-2xl outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-primary ${selected ? "bg-light-raised text-primary dark:bg-dark-raised" : "text-light hover:text-primary dark:text-dark"}`}
+        >
+            {glyph}
+        </button>
+    );
+}
+
+export function GlyphSet() {
+    const [shown, setShown] = useState("g");
+    const [fontStyle, setFontStyle] = useState<FontStyle>("normal");
+    const isLigature = LIGATURES.includes(shown) || shown === DISCRETIONARY_LIGATURE;
+    return (
+        <div className="flex flex-col gap-6">
+            <StyleSwitch value={fontStyle} onChange={setFontStyle} />
+            <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-12" style={{ fontStyle }}>
+                <div
+                    aria-live="polite"
+                    className="flex aspect-square items-center justify-center rounded-xl bg-light-raised text-[clamp(8rem,22vw,16rem)] leading-none text-light dark:bg-dark-raised dark:text-dark md:sticky md:top-20"
+                    style={shown === DISCRETIONARY_LIGATURE ? { fontFeatureSettings: '"dlig"' } : undefined}
+                >
+                    <span className="sr-only">Showing </span>
+                    {shown}
+                    {isLigature && <span className="sr-only"> ligature</span>}
+                </div>
+                <div className="flex flex-col gap-6">
+                    <div className="flex flex-wrap">
+                        {CHARACTERS.map((glyph) => (
+                            <GlyphButton key={glyph} glyph={glyph} selected={glyph === shown} onSelect={setShown} />
+                        ))}
+                    </div>
+                    <div>
+                        <h3 className="text-lg text-muted dark:text-muted-dark">Ligatures</h3>
+                        <div className="mt-2 flex flex-wrap">
+                            {LIGATURES.map((glyph) => (
+                                <GlyphButton key={glyph} glyph={glyph} selected={glyph === shown} onSelect={setShown} />
+                            ))}
+                            <GlyphButton
+                                glyph={DISCRETIONARY_LIGATURE}
+                                selected={shown === DISCRETIONARY_LIGATURE}
+                                onSelect={setShown}
+                                feature={'"dlig"'}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}

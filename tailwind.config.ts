@@ -37,20 +37,32 @@ const config: Config = {
                     DEFAULT: "#d0d0d0",
                     background: "#1a1714",
                     foreground: "#d0d0d0",
+                    raised: "#27231f",
                 },
                 light: {
                     DEFAULT: "#3c3c3c",
                     background: "#f5f5f5",
                     foreground: "#3c3c3c",
+                    raised: "#ffffff",
+                },
+                // idolic's caret and i-dot: the crimson of the launch film, the same in both themes.
+                idolic: {
+                    caret: "#c8405a",
                 },
             },
             animation: {
                 scroll: 'scroll 20s linear infinite',
                 "fade-in": 'fade-in 240ms ease-out',
+                // idolic's caret: on for half a second, off for half a second.
+                "caret-blink": 'caret-blink 1s step-end infinite',
                 // One segment of the Projects spotlight's progress; the panel sets the duration per item.
                 "segment-fill": 'segment-fill linear forwards',
             },
             keyframes: {
+                "caret-blink": {
+                    "0%, 100%": { opacity: '1' },
+                    "50%": { opacity: '0' },
+                },
                 "fade-in": {
                     from: { opacity: '0' },
                     to: { opacity: '1' },
