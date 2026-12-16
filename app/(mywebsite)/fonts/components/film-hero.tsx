@@ -27,21 +27,23 @@ const subscribeToNothing = () => () => {};
 /** False while rendering on the server and hydrating, true after: the theme is only known on the client. */
 const useHydrated = () => useSyncExternalStore(subscribeToNothing, () => true, () => false);
 
-function Poster({ cuts, shape, theme, className }: { cuts: FilmCuts; shape: FilmShape; theme: FilmTheme; className: string }) {
+const FIT_CLASS: Record<Film["fit"], string> = { contain: "object-contain", cover: "object-cover" };
+
+function Poster({ film, shape, theme, className }: { film: Film; shape: FilmShape; theme: FilmTheme; className: string }) {
     return (
         // eslint-disable-next-line @next/next/no-img-element -- the poster must match the film's first frame pixel for pixel.
-        <img src={cuts[shape][theme].poster} alt="" className={`absolute inset-0 h-full w-full object-contain ${className}`} />
+        <img src={film.cuts[shape][theme].poster} alt="" className={`absolute inset-0 h-full w-full ${FIT_CLASS[film.fit]} ${className}`} />
     );
 }
 
 /** Both themes and both shapes as plain posters, picked by CSS, so the first paint is right before any script runs. */
-function Posters({ cuts }: { cuts: FilmCuts }) {
+function Posters({ film }: { film: Film }) {
     return (
         <>
-            <Poster cuts={cuts} shape="wide" theme="light" className="portrait:hidden dark:hidden" />
-            <Poster cuts={cuts} shape="wide" theme="dark" className="hidden landscape:dark:block" />
-            <Poster cuts={cuts} shape="feed" theme="light" className="hidden portrait:block portrait:dark:hidden" />
-            <Poster cuts={cuts} shape="feed" theme="dark" className="hidden portrait:dark:block" />
+            <Poster film={film} shape="wide" theme="light" className="portrait:hidden dark:hidden" />
+            <Poster film={film} shape="wide" theme="dark" className="hidden landscape:dark:block" />
+            <Poster film={film} shape="feed" theme="light" className="hidden portrait:block portrait:dark:hidden" />
+            <Poster film={film} shape="feed" theme="dark" className="hidden portrait:dark:block" />
         </>
     );
 }
@@ -85,7 +87,7 @@ export function FilmHero({ film, name }: { film: Film; name: string }) {
 
     return (
         <section aria-label={`${name} launch film`} className={`relative w-full bg-light-background dark:bg-dark-background ${HERO_HEIGHT}`}>
-            <Posters cuts={film.cuts} />
+            <Posters film={film} />
             {ready && (
                 <video
                     ref={videoRef}
@@ -98,13 +100,13 @@ export function FilmHero({ film, name }: { film: Film; name: string }) {
                     loop
                     playsInline
                     autoPlay={autoPlay}
-                    preload="auto"
+                    preload={autoPlay ? "auto" : "none"}
                     onLoadedMetadata={(event) => (event.currentTarget.currentTime = resumeAt.current)}
                     aria-label={film.label}
                     onPlay={() => setPlaying(true)}
                     onPause={() => setPlaying(false)}
                     onTimeUpdate={(event) => (resumeAt.current = event.currentTarget.currentTime)}
-                    className="absolute inset-0 h-full w-full object-contain"
+                    className={`absolute inset-0 h-full w-full ${FIT_CLASS[film.fit]}`}
                 />
             )}
             <div className="absolute bottom-3 left-3 flex gap-2 sm:bottom-5 sm:left-5">

@@ -8,7 +8,7 @@ import type { IdolicFace } from "../../lib/face";
 const LIGHTEST = 400;
 const HEAVIEST = 700;
 
-/** Where the pointer sits across the hero, from the left edge to the right, as a weight on the face's axis. */
+/** Where the pointer sits across the band, from the left edge to the right, as a weight on the face's axis. */
 function weightAt(event: PointerEvent<HTMLElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
     const across = Math.min(Math.max((event.clientX - bounds.left) / bounds.width, 0), 1);
@@ -16,16 +16,16 @@ function weightAt(event: PointerEvent<HTMLElement>) {
 }
 
 /**
- * The face's name at display size, as the page's heading. Its weight follows the pointer across the hero, from 400
+ * The face's name at display size, as the page's heading. Its weight follows the pointer across the band, from 400
  * at the left edge to 700 at the right, and stays where the pointer left it.
  */
-export function WeightHero({ face }: { face: IdolicFace }) {
+export function WeightName({ face }: { face: IdolicFace }) {
     const [weight, setWeight] = useState(HEAVIEST);
     return (
         <section
             aria-labelledby="face-name"
             onPointerMove={(event) => setWeight(weightAt(event))}
-            className="flex min-h-[45svh] touch-pan-y md:min-h-[min(65svh,40rem)] select-none items-end pb-10"
+            className="touch-pan-y select-none py-10 md:py-16"
         >
             <div className={`${FONT_COLUMN} flex items-end justify-between gap-6`}>
                 <h1

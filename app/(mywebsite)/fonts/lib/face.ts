@@ -3,13 +3,17 @@ import type { CSSProperties } from "react";
 export type FontStyle = Pick<CSSProperties, "fontStyle" | "fontWeight">;
 export type FontStyleOption = { label: string; style: FontStyle };
 
-export type Poster = { id: string; src: string; alt: string };
+export type Poster = { id: string; src: string; alt: string; width: number; height: number };
 
 export type FilmTheme = "light" | "dark";
 export type FilmShape = "wide" | "feed";
 export type FilmCut = { video: string; poster: string; width: number; height: number };
 export type FilmCuts = Record<FilmShape, Record<FilmTheme, FilmCut>>;
-export type Film = { cuts: FilmCuts; label: string; description: string };
+/**
+ * `fit` is how the film meets a box of another shape: "contain" letterboxes onto the page colour, for a film whose
+ * edges are the page; "cover" crops, for a film whose picture runs to its edges.
+ */
+export type Film = { cuts: FilmCuts; fit: "contain" | "cover"; label: string; description: string };
 
 /** The i-dot drawn over a dotless ı in the wordmark: its bounding box and outline in font units, y flipped. */
 export type WordmarkDot = { left: number; right: number; bottom: number; top: number; dotlessAdvance: number; path: string };

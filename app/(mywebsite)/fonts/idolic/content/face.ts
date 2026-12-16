@@ -34,6 +34,7 @@ export const IDOLIC_SERIF: IdolicFace = {
     },
     film: {
         cuts: filmCuts("/type/idolic/idolic-film"),
+        fit: "contain",
         label: "The idolic launch film: a caret types lines that lasted, from Hamlet to Kennedy, and ends on “A typeface for the words that haven’t been written yet.”",
         description: "The launch film for idolic Serif, a free serif font by Boris Nezlobin.",
     },

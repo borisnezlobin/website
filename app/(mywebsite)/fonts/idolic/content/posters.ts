@@ -6,7 +6,7 @@ import type { Poster } from "../../lib/face";
 
 type PosterId = "title" | "light" | "forever" | "web" | "document" | "slides" | "name";
 
-const poster = (id: PosterId, file: string, alt: string): Poster => ({ id, src: `/type/idolic/posters/${file}.png`, alt });
+const poster = (id: PosterId, file: string, alt: string): Poster => ({ id, src: `/type/idolic/posters/${file}.png`, alt, width: 1080, height: 1350 });
 
 export const POSTERS: Record<PosterId, Poster> = {
     title: poster("title", "01-title", "A lowercase b in idolic Serif with its construction points and a 32° stress axis drawn in red, over the words “a flow-modeled serif font”."),
