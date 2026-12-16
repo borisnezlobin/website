@@ -11,4 +11,7 @@ export const idolicSerif = localFont({
     ],
     display: "swap",
     variable: "--font-idolic-serif",
+    // Characters idolic doesn't have yet (Cyrillic, for now) fall to a serif, not to next/font's default Arial.
+    adjustFontFallback: "Times New Roman",
+    fallback: ["Iowan Old Style", "Charter", "Georgia", "serif"],
 });
