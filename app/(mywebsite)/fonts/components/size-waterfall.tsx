@@ -1,7 +1,8 @@
-import { READING_SAMPLE, WATERFALL } from "../content/specimen";
+import type { ReactNode } from "react";
+import { WATERFALL } from "../content/specimen";
 
-/** The pangram from display size down to caption size, then a paragraph at the blog's reading size (19 px, 1.8) that ends in the Italic. */
-export function SizeWaterfall() {
+/** The pangram from display size down to caption size, then `children`, if any: a passage at the blog's reading size. */
+export function SizeWaterfall({ children }: { children?: ReactNode }) {
     return (
         <div className="flex flex-col gap-10">
             <dl className="flex flex-col gap-5">
@@ -14,10 +15,7 @@ export function SizeWaterfall() {
                     </div>
                 ))}
             </dl>
-            <p className="max-w-[36em] text-light dark:text-dark" style={{ fontSize: 19, lineHeight: 1.8 }}>
-                {READING_SAMPLE.roman}
-                <em>{READING_SAMPLE.italic}</em>
-            </p>
+            {children}
         </div>
     );
 }

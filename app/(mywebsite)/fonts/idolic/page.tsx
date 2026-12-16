@@ -1,23 +1,18 @@
-import getMetadata from "../../../lib/metadata";
+import { JsonLd } from "@/app/components/json-ld";
 import { idolicSerif } from "../../../lib/fonts/idolic-serif";
-import { DownloadFont } from "./components/download-font";
-import { FilmHero } from "./components/film-hero";
-import { GlyphSet } from "./components/glyph-set";
-import { PosterFigure } from "./components/poster-figure";
-import { SizeWaterfall } from "./components/size-waterfall";
-import { WriteLine } from "./components/write-line";
-import { IDOLIC_TAGLINE } from "./content/about";
+import { DownloadFont } from "../components/download-font";
+import { FilmHero } from "../components/film-hero";
+import { FONT_COLUMN, FontSection, FontSectionNote } from "../components/font-section";
+import { GlyphSet } from "../components/glyph-set";
+import { PosterFigure } from "../components/poster-figure";
+import { ReadingPassage } from "../components/reading-passage";
+import { SizeWaterfall } from "../components/size-waterfall";
+import { WriteLine } from "../components/write-line";
+import { fontJsonLd, fontMetadata } from "../lib/font-seo";
+import { IDOLIC_SERIF } from "./content/face";
 import { POSTERS } from "./content/posters";
 
-export const metadata = getMetadata({
-    title: "idolic Serif",
-    description: "idolic Serif is the text face Boris Nezlobin drew for his website. Every glyph is a Python file.",
-    subtitle: IDOLIC_TAGLINE,
-    video: { path: "/type/idolic/idolic-film-wide-dark.mp4", poster: "/type/idolic/idolic-film-wide-dark.jpg", width: 1920, height: 1080 },
-});
-
-const SECTION = "mx-auto w-full max-w-6xl px-4 sm:px-8";
-const HEADING = "text-3xl text-light dark:text-dark sm:text-4xl";
+export const metadata = fontMetadata(IDOLIC_SERIF);
 
 /**
  * idolic Serif's page: the launch film full-bleed, the posters as a staggered gallery under it (the first spread
@@ -26,58 +21,56 @@ const HEADING = "text-3xl text-light dark:text-dark sm:text-4xl";
 export default function IdolicPage() {
     return (
         <main className={`idolic-type w-full pb-32 ${idolicSerif.variable}`}>
+            <JsonLd data={fontJsonLd(IDOLIC_SERIF)} />
             <h1 className="sr-only">idolic Serif</h1>
-            <FilmHero />
+            {IDOLIC_SERIF.film && <FilmHero film={IDOLIC_SERIF.film} name={IDOLIC_SERIF.name} />}
 
-            <div className={`${SECTION} grid grid-cols-1 gap-6 pt-6 md:grid-cols-12 md:gap-8`}>
+            <div className={`${FONT_COLUMN} grid grid-cols-1 gap-6 pt-6 md:grid-cols-12 md:gap-8`}>
                 <PosterFigure poster={POSTERS.title} priority sizes="(min-width: 768px) 40vw, 100vw" className="md:col-span-5" />
                 <PosterFigure poster={POSTERS.forever} priority sizes="(min-width: 768px) 55vw, 100vw" className="md:col-span-7 md:mt-24" />
             </div>
 
-            <section aria-labelledby="download" className={`${SECTION} mt-20 md:mt-28`}>
-                <h2 id="download" className={HEADING}>Download</h2>
+            <FontSection id="download" title="Download" spacing="mt-20 md:mt-28">
                 <div className="mt-6">
-                    <DownloadFont />
+                    <DownloadFont face={IDOLIC_SERIF} />
                 </div>
-            </section>
+            </FontSection>
 
-            <section aria-labelledby="character-set" className={`${SECTION} mt-28 md:mt-40`}>
-                <h2 id="character-set" className={HEADING}>Character set</h2>
-                <p className="mt-3 max-w-[34em] text-lg leading-relaxed text-muted dark:text-muted-dark">
+            <FontSection id="character-set" title="Character set">
+                <FontSectionNote>
                     idolic Serif is the text face I drew for this website. Every glyph is a Python file, and one script builds them into the font. It covers French, German, Spanish and the rest of Western Europe.
-                </p>
+                </FontSectionNote>
                 <div className="mt-10">
-                    <GlyphSet />
+                    <GlyphSet styles={IDOLIC_SERIF.styles} discretionaryLigature={IDOLIC_SERIF.discretionaryLigature} />
                 </div>
-            </section>
+            </FontSection>
 
-            <section aria-labelledby="sizes" className={`${SECTION} mt-28 md:mt-40`}>
-                <h2 id="sizes" className={HEADING}>Sizes</h2>
+            <FontSection id="sizes" title="Sizes">
                 <div className="mt-10">
-                    <SizeWaterfall />
+                    <SizeWaterfall>
+                        <ReadingPassage />
+                    </SizeWaterfall>
                 </div>
-            </section>
+            </FontSection>
 
-            <div className={`${SECTION} mt-28 grid grid-cols-1 gap-6 md:mt-40 md:grid-cols-12 md:gap-8`}>
+            <div className={`${FONT_COLUMN} mt-28 grid grid-cols-1 gap-6 md:mt-40 md:grid-cols-12 md:gap-8`}>
                 <PosterFigure poster={POSTERS.light} sizes="(min-width: 768px) 55vw, 100vw" className="md:col-span-7" />
                 <PosterFigure poster={POSTERS.name} sizes="(min-width: 768px) 35vw, 100vw" className="md:col-span-4 md:col-start-9 md:mt-48" />
             </div>
 
-            <section aria-labelledby="write" className={`${SECTION} mt-28 md:mt-40`}>
-                <h2 id="write" className={HEADING}>Write in idolic</h2>
+            <FontSection id="write" title="Write in idolic">
                 <div className="mt-8">
-                    <WriteLine />
+                    <WriteLine label="Type in idolic" />
                 </div>
-            </section>
+            </FontSection>
 
-            <section aria-labelledby="in-use" className={`${SECTION} mt-28 md:mt-40`}>
-                <h2 id="in-use" className={HEADING}>In use</h2>
+            <FontSection id="in-use" title="In use">
                 <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
                     <PosterFigure poster={POSTERS.web} sizes="(min-width: 768px) 50vw, 100vw" className="md:col-span-6" />
                     <PosterFigure poster={POSTERS.document} sizes="(min-width: 768px) 42vw, 100vw" className="md:col-span-5 md:col-start-8 md:mt-32" />
                     <PosterFigure poster={POSTERS.slides} sizes="(min-width: 768px) 50vw, 100vw" className="md:col-span-6 md:col-start-4 md:-mt-16" />
                 </div>
-            </section>
+            </FontSection>
         </main>
     );
 }

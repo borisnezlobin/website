@@ -1,5 +1,5 @@
 idolic Serif License, version 1.0
-Copyright (c) 2026 Boris Nezlobin. https://borisn.com/idolic
+Copyright (c) 2026 Boris Nezlobin. https://borisn.com/fonts/idolic
 
 Use
 You may use, copy, modify, embed and share idolic Serif (the font files and
@@ -15,7 +15,7 @@ Credit for commercial use
 If you use idolic Serif in a commercial work, you must credit it with this
 line:
 
-    Set in idolic Serif by Boris Nezlobin (borisn.com/idolic)
+    Set in idolic Serif by Boris Nezlobin (borisn.com/fonts/idolic)
 
 Place the credit where credits for the work are normally placed. If the
 work has no such place, place it in material that accompanies or describes

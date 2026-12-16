@@ -2,8 +2,9 @@
  * The launch posters (fonts-src/bn-text/round6/instagram, 1080 × 1350), in the carousel's order. The glyph set and
  * the sizes slide aren't here: the page sets those in idolic itself (glyph-set.tsx, size-waterfall.tsx).
  */
-export type PosterId = "title" | "light" | "forever" | "web" | "document" | "slides" | "name";
-export type Poster = { id: PosterId; src: string; alt: string };
+import type { Poster } from "../../lib/face";
+
+type PosterId = "title" | "light" | "forever" | "web" | "document" | "slides" | "name";
 
 const poster = (id: PosterId, file: string, alt: string): Poster => ({ id, src: `/type/idolic/posters/${file}.png`, alt });
 

@@ -5,6 +5,9 @@ import { getHTMLNoteSections } from './(mywebsite)/notes/getNoteSections';
 import { categoryToParam, writingHref } from './(mywebsite)/writing/categories';
 import { getNoteHTMLPath } from './utils/get-note-mdx-path';
 import { existsSync, readFileSync } from 'fs';
+import { fontSitemapEntry } from './(mywebsite)/fonts/lib/font-seo';
+import { IDOLIC_SERIF } from './(mywebsite)/fonts/idolic/content/face';
+import { IDOLIC_SANS } from './(mywebsite)/fonts/idolic-sans/content/face';
 
 type SitemapRoutes = MetadataRoute.Sitemap;
 
@@ -57,6 +60,9 @@ export default async function sitemap(): Promise<SitemapRoutes> {
         { url: `${SITE}/wrisk` },
         { url: `${SITE}/inca` },
         { url: `${SITE}/vernal` },
+        { url: `${SITE}/fonts` },
+        fontSitemapEntry(IDOLIC_SERIF),
+        fontSitemapEntry(IDOLIC_SANS),
         ...blogs.map((blog) => ({ url: `${SITE}/writing/${blog.slug}`, lastModified: blog.updatedAt })),
         ...notes,
         ...photos,

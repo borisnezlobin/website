@@ -1,19 +1,10 @@
-import type { CSSProperties } from "react";
+import type { FontStyle, FontStyleOption } from "../lib/face";
 
-export type FontStyle = Pick<CSSProperties, "fontStyle" | "fontWeight">;
-
-export const FONT_STYLES: { label: string; style: FontStyle }[] = [
-    { label: "Regular", style: { fontStyle: "normal", fontWeight: 400 } },
-    { label: "Italic", style: { fontStyle: "italic", fontWeight: 400 } },
-    { label: "Bold", style: { fontStyle: "normal", fontWeight: 700 } },
-    { label: "Bold Italic", style: { fontStyle: "italic", fontWeight: 700 } },
-];
-
-/** One of idolic's four styles, each label set in its own style. */
-export function StyleSwitch({ value, onChange }: { value: FontStyle; onChange: (style: FontStyle) => void }) {
+/** One of a face's styles, each label set in its own style. */
+export function StyleSwitch({ styles, value, onChange }: { styles: FontStyleOption[]; value: FontStyle; onChange: (style: FontStyle) => void }) {
     return (
         <div role="radiogroup" aria-label="Style" className="inline-flex flex-wrap self-start rounded-md bg-light-raised p-1 dark:bg-dark-raised">
-            {FONT_STYLES.map(({ label, style }) => {
+            {styles.map(({ label, style }) => {
                 const selected = style === value;
                 return (
                     <button

@@ -1,0 +1,42 @@
+idolic Sans License, version 1.0
+Copyright (c) 2026 Boris Nezlobin. https://borisn.com/fonts/idolic-sans
+
+Use
+You may use, copy, modify, embed and share idolic Sans (the font files and
+anything made from them) for any purpose, free of charge, under the terms
+below.
+
+Selling the font
+You may not sell the font files themselves, alone, in a bundle, or with
+changes. You may include them in products, software or services that you
+sell.
+
+Credit for commercial use
+If you use idolic Sans in a commercial work, you must credit it with this
+line:
+
+    Set in idolic Sans by Boris Nezlobin (borisn.com/fonts/idolic-sans)
+
+Place the credit where credits for the work are normally placed. If the
+work has no such place, place it in material that accompanies or describes
+the work, where people who receive or use the work can reasonably find it.
+
+If you make a commercial work in idolic Sans for someone else, you must
+give them the credit with the work and tell them that this credit is
+required when they use the work.
+
+Non-commercial use needs no credit.
+
+Modified versions
+A modified version must not use "idolic" in its name without Boris
+Nezlobin's written permission, and it must not be presented as the
+original font. It must keep this license and state that it is based on
+idolic Sans by Boris Nezlobin.
+
+Sharing the font
+If you share the font files, modified or not, include this license with
+them.
+
+No warranty
+idolic Sans is provided as is, without warranty of any kind. The author is
+not liable for any claim or damage arising from its use.

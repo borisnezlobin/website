@@ -1,4 +1,4 @@
-/** What the page sets in idolic itself, taken from the glyph-set and sizes posters (round6/instagram 02 and 03). */
+/** What the idolic pages set in the face itself, taken from idolic Serif's glyph-set and sizes posters (round6/instagram 02 and 03). Both faces cover the same characters. */
 export const GLYPH_ROWS = [
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "abcdefghijklmnopqrstuvwxyz",
@@ -8,9 +8,8 @@ export const GLYPH_ROWS = [
     ".,:;…!?¡¿‘’“”'\"-–—()[]/&@*%$€£#+=<>«»§©",
 ];
 
-/** The ligatures idolic sets by default; Th is discretionary (dlig). */
+/** The f-ligatures both idolic faces set by default. */
 export const LIGATURES = ["fi", "fl", "ff", "ffi", "ffl", "ft", "fj", "fb", "fh", "fk", "ffb", "ffh", "ffk"];
-export const DISCRETIONARY_LIGATURE = "Th";
 
 export const PANGRAM = "Sphinx of black quartz, judge my vow.";
 export const WATERFALL = [

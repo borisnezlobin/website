@@ -70,3 +70,6 @@ __pycache__/
 
 # local research notes, not for GitHub
 resumeinfo.md
+
+# font sources and build tooling (the site ships copies in app/lib/fonts and public/type)
+/fonts-src/

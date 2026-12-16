@@ -102,18 +102,28 @@ ol li:not(:is(.skibidiwrapper ol li, .skibidiwrapper ul li, .markdown-rendered o
     @apply text-muted dark:text-muted-dark;
 }
 
-/* Text set in idolic Serif (app/lib/fonts/idolic-serif.ts). The site's base rule sets charter on every div, p and
-   span, so this needs the higher specificity of :root. Letter-spacing goes back to the font's own: the base rule's
-   0.013em would misrepresent the face on its own specimen page. Synthesis stays off so the browser never fakes a style the font lacks. */
-:root .idolic-type,
-:root .idolic-type * {
-  font-family: var(--font-idolic-serif), serif;
+/* Text set in an idolic face: .idolic-type is idolic Serif (app/lib/fonts/idolic-serif.ts) and .idolic-sans-type is
+   idolic Sans (app/lib/fonts/idolic-sans.ts). Each class names its face in --idolic-face, so the nearest one wins
+   when they nest. The site's base rule sets charter on every div, p and span, so this needs the higher specificity
+   of :root. Letter-spacing goes back to the font's own: the base rule's 0.013em would misrepresent the face on its
+   own specimen page. Synthesis stays off so the browser never fakes a style the font lacks. */
+:root .idolic-type {
+  --idolic-face: var(--font-idolic-serif), serif;
+}
+
+:root .idolic-sans-type {
+  --idolic-face: var(--font-idolic-sans), sans-serif;
+}
+
+:root :is(.idolic-type, .idolic-sans-type),
+:root :is(.idolic-type, .idolic-sans-type) * {
+  font-family: var(--idolic-face);
   letter-spacing: normal;
   font-synthesis: none;
 }
 
 /* Browsers reset font-style on form controls, so buttons set in idolic follow the Italic switch on the specimen page. */
-:root .idolic-type :is(button, input, textarea) {
+:root :is(.idolic-type, .idolic-sans-type) :is(button, input, textarea) {
   font-style: inherit;
 }
 

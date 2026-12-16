@@ -30,6 +30,7 @@ const getMetadata = ({
     url.searchParams.set("subtitle", subtitle || "");
     return url.toString();
   })();
+  const ogSize = !img && video ? { width: video.width, height: video.height } : { width: 1200, height: 630 };
 
   return {
     title: title ? title + " / Boris Nezlobin." : "Boris Nezlobin.",
@@ -49,8 +50,7 @@ const getMetadata = ({
       images: [
         {
           url: ogUrl,
-          width: 1200,
-          height: 630,
+          ...ogSize,
         },
       ],
       ...(video && { videos: previewVideo(video) }),
@@ -64,8 +64,7 @@ const getMetadata = ({
       images: [
         {
           url: ogUrl,
-          width: 1200,
-          height: 630,
+          ...ogSize,
         },
       ],
     },
