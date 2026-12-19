@@ -163,6 +163,24 @@ const quotes = [
     }, {
         text: "That’s me in the corner, that’s me in the spotlight.",
         source: "Losing My Religion, R.E.M."
+    }, {
+        text: "I wanna play the game, I want the friction.",
+        source: "Time Is Running Out, Muse"
+    }, {
+        text: "Where’s your heart?",
+        source: "Famous Last Words, My Chemical Romance"
+    }, {
+        text: "I’ll stop my plans / But you’ll have to tie me down and then break both my hands",
+        source: "Jumpsuit, Twenty One Pilots"
+    }, {
+        text: "Insanity laughs under pressure.",
+        source: "Under Pressure, Queen"
+    }, {
+        text: "‘If he be Mr. Hyde,’ he had thought, ‘I shall be Mr. Seek.’",
+        source: "Robert Louis Stevenson, Strange Case of Dr Jekyll and Mr Hyde"
+    }, {
+        text: "…with every guarantee of an honourable and distinguished future.",
+        source: "Robert Louis Stevenson, Henry Jekyll’s Full Statement of the Case"
     }
 ];
 

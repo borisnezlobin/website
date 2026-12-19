@@ -1,5 +1,6 @@
 import "../styles/globals.css";
 import type { Metadata } from "next";
+import { idolicSerif } from "../lib/fonts/idolic-serif";
 import AdminShell from "./components/admin-shell";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={idolicSerif.variable}>
       <body>
         <AdminShell>{children}</AdminShell>
       </body>

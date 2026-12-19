@@ -1,7 +1,7 @@
 import { Separator } from "@/app/components/separator";
 import { SocialLinks } from "@/app/components/social-links";
 import {
-    TextAlignCenterIcon as HighlighterCircleIcon,
+    TextAaIcon,
     AtomIcon as Atom,
     HouseIcon as House,
     AddressBookIcon as AddressBook,
@@ -93,8 +93,8 @@ const Footer = () => {
                             <Separator />
                         </span>
                         <span>
-                            <LinkWithIcon title="Notes" href="/notes" Icon={HighlighterCircleIcon}>
-                                Notes
+                            <LinkWithIcon title="Fonts" href="/fonts" Icon={TextAaIcon}>
+                                Fonts
                             </LinkWithIcon>
                         </span>
                         <span>

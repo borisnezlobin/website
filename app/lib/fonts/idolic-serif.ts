@@ -1,8 +1,9 @@
 import localFont from "next/font/local";
 
 /**
- * idolic Serif, roman and italic, as the variable builds from fonts-src/bn-text/round6/dist (copied here so the site
- * deploys without the font sources). Each file covers weights 400 to 700, so `font-weight` picks a real instance.
+ * idolic Serif, roman and italic, as the variable builds from fonts-src/bn-text/cyr-proto/dist-upright and dist-italic
+ * (copied here so the site deploys without the font sources), which add Cyrillic to the round6 release. Each file
+ * covers weights 400 to 700, so `font-weight` picks a real instance.
  */
 export const idolicSerif = localFont({
     src: [
@@ -11,7 +12,7 @@ export const idolicSerif = localFont({
     ],
     display: "swap",
     variable: "--font-idolic-serif",
-    // Characters idolic doesn't have yet (Cyrillic, for now) fall to a serif, not to next/font's default Arial.
+    // Characters idolic doesn't have yet (16 of Russian's 66 letters, for now) fall to a serif, not to next/font's default Arial.
     adjustFontFallback: "Times New Roman",
     fallback: ["Iowan Old Style", "Charter", "Georgia", "serif"],
 });

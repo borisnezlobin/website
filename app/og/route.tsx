@@ -17,7 +17,10 @@ export async function GET(request: NextRequest) {
     const params = request.nextUrl.searchParams;
     const origin = request.nextUrl.origin;
 
-    const [charter, vectra] = await Promise.all([
+    // Satori reads static TTF and OTF only, so the title takes idolic Serif's static Regular from the release, with
+    // Charter behind it for characters idolic doesn't have yet.
+    const [idolic, charter, vectra] = await Promise.all([
+        loadFont(origin, "type/idolic/idolicSerif-Regular.ttf"),
         loadFont(origin, "Charter Regular.ttf"),
         loadFont(origin, "antro_vectra.otf"),
     ]);
@@ -34,6 +37,7 @@ export async function GET(request: NextRequest) {
     const titleSize = title.length > 90 ? 46 : title.length > 48 ? 56 : 68;
 
     const fonts = [
+        idolic && { name: 'idolic Serif', data: idolic, style: 'normal' as const },
         charter && { name: 'Charter', data: charter, style: 'normal' as const },
         vectra && { name: 'Vectra', data: vectra, style: 'normal' as const },
     ].filter(Boolean) as { name: string; data: ArrayBuffer; style: 'normal' }[];
@@ -42,12 +46,12 @@ export async function GET(request: NextRequest) {
         (
             <div
                 tw="flex flex-col w-full h-full bg-[#f5f5f5] p-20"
-                style={{ fontFamily: 'Charter' }}
+                style={{ fontFamily: 'idolic Serif, Charter' }}
             >
                 <div tw="flex flex-1 flex-col justify-center">
                     <p
                         tw="flex m-0 text-[#232323]"
-                        style={{ fontSize: titleSize, lineHeight: 1.14, letterSpacing: -0.5 }}
+                        style={{ fontSize: titleSize, lineHeight: 1.14 }}
                     >
                         {title}
                     </p>
@@ -59,7 +63,7 @@ export async function GET(request: NextRequest) {
                 <div tw="flex w-full justify-end">
                     <span
                         tw="text-6xl text-[#2b2b2b]"
-                        style={{ fontFamily: vectra ? 'Vectra' : 'Charter' }}
+                        style={{ fontFamily: vectra ? 'Vectra' : 'idolic Serif, Charter' }}
                     >
                         Boris Nezlobin
                     </span>
