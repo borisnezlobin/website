@@ -78,18 +78,6 @@ const getBlogWithoutCache = async (slug: string) => {
 
 const getBlog = wrapWithCache(getBlogWithoutCache, ["blogs"]);
 
-const getSimilarPostsWithoutCache = async (slug: string) => {
-    return await db.article.findMany({
-        where: {
-            NOT: { slug },
-            isDraft: false,
-        },
-        take: 3,
-    });
-}
-
-const getSimilarPosts = wrapWithCache(getSimilarPostsWithoutCache, ["blogs"]);
-
 const getNotesWithoutCache = async () => {
     return db.note.findMany();
 }
@@ -193,7 +181,6 @@ const getAllSeriesSummaries = wrapWithCache(getAllSeriesSummariesWithoutCache, [
 export {
     getBlogs,
     getBlog,
-    getSimilarPosts,
     getNotes,
     getNote,
     getProjects,

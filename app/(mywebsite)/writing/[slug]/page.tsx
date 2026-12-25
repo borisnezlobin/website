@@ -7,7 +7,8 @@ import {
 import ShareButton from "./share-button";
 import getMetadata from "@/app/lib/metadata";
 import BlogListItem from "../components/blog-list-item";
-import { getBlog, getSimilarPosts } from "@/app/lib/db-caches";
+import { getBlog, getBlogs } from "@/app/lib/db-caches";
+import { pickRelatedPosts } from "@/app/lib/related-posts";
 import { DraftBadge } from "@/app/components/draft-badge";
 import { Wrapper } from "@/app/(mywebsite)/notes/[slug]/[section]/skibidiwrapper";
 import { BlogDropCap } from "./blog-drop-cap";
@@ -98,7 +99,7 @@ async function getDataForSlug(urlSlug: string) {
     console.log("Getting blog post", urlSlug);
 
     const blogPost = await findArticleForSlug(urlSlug);
-    const similarPosts = await getSimilarPosts(blogPost.slug);
+    const similarPosts = pickRelatedPosts(await getBlogs(), blogPost);
     blogPost.body = await readArticleBody(blogPost.slug, blogPost.remoteURL);
 
     return { post: blogPost, similarPosts };
