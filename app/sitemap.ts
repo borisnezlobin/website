@@ -8,6 +8,7 @@ import { existsSync, readFileSync } from 'fs';
 import { fontSitemapEntry } from './(mywebsite)/fonts/lib/font-seo';
 import { IDOLIC_SERIF } from './(mywebsite)/fonts/idolic/content/face';
 import { IDOLIC_SANS } from './(mywebsite)/fonts/idolic-sans/content/face';
+import { WINNERS_PATH } from './(mywebsite)/cal-hacks-13-winners/lib/winners-seo';
 
 type SitemapRoutes = MetadataRoute.Sitemap;
 
@@ -60,6 +61,7 @@ export default async function sitemap(): Promise<SitemapRoutes> {
         { url: `${SITE}/wrisk` },
         { url: `${SITE}/inca` },
         { url: `${SITE}/vernal` },
+        { url: `${SITE}${WINNERS_PATH}` },
         { url: `${SITE}/fonts` },
         fontSitemapEntry(IDOLIC_SERIF),
         fontSitemapEntry(IDOLIC_SANS),

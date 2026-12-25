@@ -1,0 +1,744 @@
+[
+  {
+    "sponsor": "Cal Hacks",
+    "title": "First Overall",
+    "winners": [
+      {
+        "name": "Sophi - The Physical Augmentation Walker",
+        "url": "https://devpost.com/software/sophi"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Second Overall",
+    "winners": [
+      {
+        "name": "Silent Voice",
+        "url": "https://devpost.com/software/silent-voice-s1f74p"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Third Overall",
+    "winners": [
+      {
+        "name": "half full",
+        "url": "https://devpost.com/software/half-full"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Best Beginner Hack",
+    "winners": [
+      {
+        "name": "Arigami",
+        "url": "https://devpost.com/software/arigami-web-accessibility"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Best Hardware Hack",
+    "winners": [
+      {
+        "name": "FortWatch",
+        "url": "https://devpost.com/software/fortwatch"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Best People-First Social Impact Hack",
+    "winners": [
+      {
+        "name": "Standard Response",
+        "url": "https://devpost.com/software/standard-response"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Best Planet-First Social Impact Hack",
+    "winners": [
+      {
+        "name": "Orbit Health",
+        "url": "https://devpost.com/software/orbit-health"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Best Solo Hack",
+    "winners": [
+      {
+        "name": "muselet",
+        "url": "https://devpost.com/software/museles"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Hacker's Choice",
+    "winners": [
+      {
+        "name": "Rouge - Sees Your Screen and Points the Way",
+        "url": "https://devpost.com/software/rouge-cm8jig"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Most Creative Hack",
+    "winners": [
+      {
+        "name": "GovTok",
+        "url": "https://devpost.com/software/govtok"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cal Hacks",
+    "title": "Most Technically Complex Hack",
+    "winners": [
+      {
+        "name": "BrainSync",
+        "url": "https://devpost.com/software/brainsync"
+      }
+    ]
+  },
+  {
+    "sponsor": "Anthropic",
+    "title": "Claude for Public Benefit",
+    "winners": [
+      {
+        "name": "Drigil",
+        "url": "https://devpost.com/software/drigil"
+      },
+      {
+        "name": "Standard Response",
+        "url": "https://devpost.com/software/standard-response"
+      },
+      {
+        "name": "TouchSpace",
+        "url": "https://devpost.com/software/touchspace"
+      }
+    ]
+  },
+  {
+    "sponsor": "Apify",
+    "title": "1st Customer Award",
+    "winners": [
+      {
+        "name": "BrickBots",
+        "url": "https://devpost.com/software/brickblock"
+      },
+      {
+        "name": "Fire Drill",
+        "url": "https://devpost.com/software/fire-drill"
+      },
+      {
+        "name": "FreightLine",
+        "url": "https://devpost.com/software/tbd-i18cf9"
+      },
+      {
+        "name": "okidoki",
+        "url": "https://devpost.com/software/okidoki"
+      }
+    ]
+  },
+  {
+    "sponsor": "Apify",
+    "title": "Best Actor",
+    "winners": [
+      {
+        "name": "Recount",
+        "url": "https://devpost.com/software/recount-spgda6"
+      }
+    ]
+  },
+  {
+    "sponsor": "Apify",
+    "title": "Best Use of Apify",
+    "winners": [
+      {
+        "name": "CoFounder",
+        "url": "https://devpost.com/software/cofounder-q1g570"
+      },
+      {
+        "name": "Eleven",
+        "url": "https://devpost.com/software/eleven-j84ur5"
+      },
+      {
+        "name": "NightFall",
+        "url": "https://devpost.com/software/nightfall"
+      },
+      {
+        "name": "Pupil",
+        "url": "https://devpost.com/software/pupil-utzxy2"
+      },
+      {
+        "name": "Standard Response",
+        "url": "https://devpost.com/software/standard-response"
+      }
+    ]
+  },
+  {
+    "sponsor": "Armadin",
+    "title": "Best Security Hack",
+    "winners": [
+      {
+        "name": "PreVent",
+        "url": "https://devpost.com/software/prevent-5ymas0"
+      }
+    ]
+  },
+  {
+    "sponsor": "Atlassian",
+    "title": "Best Agent / Best Security Solution for Agents",
+    "winners": [
+      {
+        "name": "Argo",
+        "url": "https://devpost.com/software/argo-lrxcqa"
+      },
+      {
+        "name": "Credo",
+        "url": "https://devpost.com/software/credo-sxpmav"
+      },
+      {
+        "name": "GurtOS",
+        "url": "https://devpost.com/software/gurtos"
+      }
+    ]
+  },
+  {
+    "sponsor": "Bitdeer AI",
+    "title": "Best Use of Bitdeer AI Model Studio",
+    "winners": [
+      {
+        "name": "Bellhop",
+        "url": "https://devpost.com/software/bellhop-fkc7sn"
+      },
+      {
+        "name": "PreVent",
+        "url": "https://devpost.com/software/prevent-5ymas0"
+      }
+    ]
+  },
+  {
+    "sponsor": "Bright Data",
+    "title": "Best Agent/App Using Public Web Data",
+    "winners": [
+      {
+        "name": "dibs",
+        "url": "https://devpost.com/software/dibs-8upsd4"
+      },
+      {
+        "name": "Remy",
+        "url": "https://devpost.com/software/remy-h9dbx1"
+      },
+      {
+        "name": "Show Before",
+        "url": "https://devpost.com/software/show-before"
+      }
+    ]
+  },
+  {
+    "sponsor": "Capital One",
+    "title": "Best Use of Nessie",
+    "winners": [
+      {
+        "name": "Niche",
+        "url": "https://devpost.com/software/niche-z32los"
+      }
+    ]
+  },
+  {
+    "sponsor": "Cartesia",
+    "title": "Best Use of Cartesia",
+    "winners": [
+      {
+        "name": "Silent Voice",
+        "url": "https://devpost.com/software/silent-voice-s1f74p"
+      }
+    ]
+  },
+  {
+    "sponsor": "Coinbase",
+    "title": "Best Use of x402 by Coinbase",
+    "winners": [
+      {
+        "name": "skarl.",
+        "url": "https://devpost.com/software/skarl"
+      },
+      {
+        "name": "StockUp",
+        "url": "https://devpost.com/software/stockup-y21xrv"
+      }
+    ]
+  },
+  {
+    "sponsor": "Convex",
+    "title": "Best use of Convex",
+    "winners": [
+      {
+        "name": "HAVEN: Nobody Gets Left Behind",
+        "url": "https://devpost.com/software/haven-nobody-gets-left-behind"
+      },
+      {
+        "name": "Lobe",
+        "url": "https://devpost.com/software/lobe"
+      },
+      {
+        "name": "Standard Response",
+        "url": "https://devpost.com/software/standard-response"
+      }
+    ]
+  },
+  {
+    "sponsor": "Creao AI",
+    "title": "Best AI-First Disruptor",
+    "winners": [
+      {
+        "name": "Anima Labs",
+        "url": "https://devpost.com/software/anima-labs"
+      }
+    ]
+  },
+  {
+    "sponsor": "Creao AI",
+    "title": "Best One-Person Company",
+    "winners": [
+      {
+        "name": "Tariffic",
+        "url": "https://devpost.com/software/tariffic"
+      }
+    ]
+  },
+  {
+    "sponsor": "Creao AI",
+    "title": "Best Team Empowerment",
+    "winners": [
+      {
+        "name": "Bursar",
+        "url": "https://devpost.com/software/bursar-hej2yl"
+      }
+    ]
+  },
+  {
+    "sponsor": "CRS",
+    "title": "Best Use of CRS API",
+    "winners": [
+      {
+        "name": "Agent Credit Exchange: AI agents that shop loans safely",
+        "url": "https://devpost.com/software/agent-credit-exchange-ai-agents-that-shop-loans-safely"
+      },
+      {
+        "name": "Bursar",
+        "url": "https://devpost.com/software/bursar-hej2yl"
+      },
+      {
+        "name": "DebtPilot",
+        "url": "https://devpost.com/software/debtpilot-wk8j3d"
+      },
+      {
+        "name": "InterHoot",
+        "url": "https://devpost.com/software/interhoot"
+      },
+      {
+        "name": "Red Ledger",
+        "url": "https://devpost.com/software/red-ledger"
+      }
+    ]
+  },
+  {
+    "sponsor": "Elastic",
+    "title": "Best use of the Elastic Agent Builder on a Serverless Instance",
+    "winners": [
+      {
+        "name": "Interlude",
+        "url": "https://devpost.com/software/interlude-yhdm1t"
+      },
+      {
+        "name": "Quota",
+        "url": "https://devpost.com/software/quota-t3h6i9"
+      }
+    ]
+  },
+  {
+    "sponsor": "Factory",
+    "title": "Best Use of the Factory Droid SDK",
+    "winners": [
+      {
+        "name": "Skillsmith",
+        "url": "https://devpost.com/software/skillsmith"
+      }
+    ]
+  },
+  {
+    "sponsor": "Fetch.ai",
+    "title": "Best Use of ASI:One",
+    "winners": [
+      {
+        "name": "DESK",
+        "url": "https://devpost.com/software/desk-k236so"
+      },
+      {
+        "name": "Family Shield",
+        "url": "https://devpost.com/software/family-shield-jgwpc8"
+      },
+      {
+        "name": "Mark8 - Go-To-Market World Model",
+        "url": "https://devpost.com/software/mark8-go-to-market-world-model"
+      },
+      {
+        "name": "RefundHunter",
+        "url": "https://devpost.com/software/refundhunter-hs1u63"
+      }
+    ]
+  },
+  {
+    "sponsor": "Fetch.ai",
+    "title": "Best Use of Fetch.ai",
+    "winners": [
+      {
+        "name": "Docket",
+        "url": "https://devpost.com/software/docket-ezaum8"
+      },
+      {
+        "name": "Fish Market",
+        "url": "https://devpost.com/software/fish-market-of6te2"
+      },
+      {
+        "name": "GurtOS",
+        "url": "https://devpost.com/software/gurtos"
+      },
+      {
+        "name": "HAVEN: Nobody Gets Left Behind",
+        "url": "https://devpost.com/software/haven-nobody-gets-left-behind"
+      },
+      {
+        "name": "Rest Easy",
+        "url": "https://devpost.com/software/rest-easy"
+      },
+      {
+        "name": "Travel Assist AI",
+        "url": "https://devpost.com/software/trip-assist-ai"
+      },
+      {
+        "name": "Yardsale",
+        "url": "https://devpost.com/software/yardsale"
+      }
+    ]
+  },
+  {
+    "sponsor": "Figma",
+    "title": "Best Design",
+    "winners": [
+      {
+        "name": "moa",
+        "url": "https://devpost.com/software/moa"
+      }
+    ]
+  },
+  {
+    "sponsor": "Figma",
+    "title": "Best Stage Log",
+    "winners": [
+      {
+        "name": "Baseland",
+        "url": "https://devpost.com/software/baseland"
+      }
+    ]
+  },
+  {
+    "sponsor": "Figma",
+    "title": "Best Use Case",
+    "winners": [
+      {
+        "name": "Two Figma",
+        "url": "https://devpost.com/software/2-figma"
+      }
+    ]
+  },
+  {
+    "sponsor": "Figma",
+    "title": "Most Creative",
+    "winners": [
+      {
+        "name": "Ghostphone",
+        "url": "https://devpost.com/software/ghostphone"
+      }
+    ]
+  },
+  {
+    "sponsor": "Hyphenate",
+    "title": "The Hyphenated Enterprise: Autonomous Systems for Finance",
+    "winners": [
+      {
+        "name": "ANNEAL",
+        "url": "https://devpost.com/software/anneal-u3xh1o"
+      },
+      {
+        "name": "Eve: event finances handled",
+        "url": "https://devpost.com/software/eve-event-finances-handled"
+      },
+      {
+        "name": "GroundTruth",
+        "url": "https://devpost.com/software/groundtruth-k3g5v6"
+      },
+      {
+        "name": "Mangekyo",
+        "url": "https://devpost.com/software/mangekyo"
+      },
+      {
+        "name": "moa",
+        "url": "https://devpost.com/software/moa"
+      }
+    ]
+  },
+  {
+    "sponsor": "Mana",
+    "title": "Best Use of Mana",
+    "winners": [
+      {
+        "name": "Campanion",
+        "url": "https://devpost.com/software/campanion-n1h7by"
+      },
+      {
+        "name": "Docket",
+        "url": "https://devpost.com/software/docket-ezaum8"
+      },
+      {
+        "name": "Grid Pilot",
+        "url": "https://devpost.com/software/grid-pilot"
+      },
+      {
+        "name": "RealiSIM",
+        "url": "https://devpost.com/software/realisim"
+      }
+    ]
+  },
+  {
+    "sponsor": "Meta",
+    "title": "Bringing People Closer Together with AI",
+    "winners": [
+      {
+        "name": "dor",
+        "url": "https://devpost.com/software/dor"
+      },
+      {
+        "name": "HUSH",
+        "url": "https://devpost.com/software/hush-k0jdb6"
+      },
+      {
+        "name": "Re:collection",
+        "url": "https://devpost.com/software/re-collection"
+      }
+    ]
+  },
+  {
+    "sponsor": "Microsoft",
+    "title": "Built for the Real World",
+    "winners": [
+      {
+        "name": "AccountableAI",
+        "url": "https://devpost.com/software/accountableai"
+      }
+    ]
+  },
+  {
+    "sponsor": "Microsoft",
+    "title": "Customer Impact Award",
+    "winners": [
+      {
+        "name": "Standard Response",
+        "url": "https://devpost.com/software/standard-response"
+      }
+    ]
+  },
+  {
+    "sponsor": "MLH",
+    "title": "Best Domain Name from GoDaddy Registry",
+    "winners": [
+      {
+        "name": "Dead Internet Theory",
+        "url": "https://devpost.com/software/dead-internet-theory"
+      }
+    ]
+  },
+  {
+    "sponsor": "MLH",
+    "title": "Best Use of Gemini API",
+    "winners": [
+      {
+        "name": "homecookd",
+        "url": "https://devpost.com/software/homecookd"
+      }
+    ]
+  },
+  {
+    "sponsor": "MLH",
+    "title": "Best Use of Snowflake API",
+    "winners": [
+      {
+        "name": "Vigil",
+        "url": "https://devpost.com/software/vigil-aewt3u"
+      }
+    ]
+  },
+  {
+    "sponsor": "MLH",
+    "title": "Best Use of Solana",
+    "winners": [
+      {
+        "name": "GurtOS",
+        "url": "https://devpost.com/software/gurtos"
+      }
+    ]
+  },
+  {
+    "sponsor": "MLH",
+    "title": "Best Use of Tiger Data",
+    "winners": [
+      {
+        "name": "Laminar",
+        "url": "https://devpost.com/software/laminar-ma1h69"
+      }
+    ]
+  },
+  {
+    "sponsor": "MLH",
+    "title": "Best Use of Vultr",
+    "winners": [
+      {
+        "name": "Warden",
+        "url": "https://devpost.com/software/warden-p3uifn"
+      }
+    ]
+  },
+  {
+    "sponsor": "MLH",
+    "title": "Commit Fellowship",
+    "winners": [
+      {
+        "name": "Anima Labs",
+        "url": "https://devpost.com/software/anima-labs"
+      }
+    ]
+  },
+  {
+    "sponsor": "Moss",
+    "title": "Best Use of Moss: Voice AI Track",
+    "winners": [
+      {
+        "name": "Standard Response",
+        "url": "https://devpost.com/software/standard-response"
+      }
+    ]
+  },
+  {
+    "sponsor": "Moss",
+    "title": "Long Horizon Agent",
+    "winners": [
+      {
+        "name": "okidoki",
+        "url": "https://devpost.com/software/okidoki"
+      },
+      {
+        "name": "Unstep",
+        "url": "https://devpost.com/software/unstep"
+      }
+    ]
+  },
+  {
+    "sponsor": "Notability",
+    "title": "Best Use of Notability",
+    "winners": [
+      {
+        "name": "CuraLink",
+        "url": "https://devpost.com/software/curalink-ut2lnv"
+      },
+      {
+        "name": "DrugPersona",
+        "url": "https://devpost.com/software/drugpersona"
+      },
+      {
+        "name": "Hear me Out",
+        "url": "https://devpost.com/software/hear-me-out-548os6"
+      },
+      {
+        "name": "Remy",
+        "url": "https://devpost.com/software/remy-h9dbx1"
+      },
+      {
+        "name": "Vision OS",
+        "url": "https://devpost.com/software/vision-os-4ckmq3"
+      }
+    ]
+  },
+  {
+    "sponsor": "Spacetime",
+    "title": "Best Use of Spacetime",
+    "winners": [
+      {
+        "name": "Bandit - The only band you need",
+        "url": "https://devpost.com/software/bandit-the-only-band-you-need"
+      },
+      {
+        "name": "Ender's Bench",
+        "url": "https://devpost.com/software/ender-s-bench"
+      },
+      {
+        "name": "GeonosisAI",
+        "url": "https://devpost.com/software/robofactory"
+      },
+      {
+        "name": "Luyten",
+        "url": "https://devpost.com/software/cafoo"
+      },
+      {
+        "name": "Orkio",
+        "url": "https://devpost.com/software/gehub"
+      },
+      {
+        "name": "Pacioli",
+        "url": "https://devpost.com/software/pacioli"
+      },
+      {
+        "name": "Rally",
+        "url": "https://devpost.com/software/locomotion-5i4gzy"
+      },
+      {
+        "name": "skyFall",
+        "url": "https://devpost.com/software/skyfall-uca4i9"
+      },
+      {
+        "name": "Vouch",
+        "url": "https://devpost.com/software/vouch-7i3bft"
+      }
+    ]
+  },
+  {
+    "sponsor": "SpaceXSI",
+    "title": "Make it Legendary with SpaceXSI",
+    "winners": [
+      {
+        "name": "Project Supernova",
+        "url": "https://devpost.com/software/project-supernova-gqe5xn"
+      }
+    ]
+  },
+  {
+    "sponsor": "Visa",
+    "title": "Best use of Reimagining Shopping",
+    "winners": [
+      {
+        "name": "Hunter",
+        "url": "https://devpost.com/software/hunter-8mbuv5"
+      }
+    ]
+  }
+]
