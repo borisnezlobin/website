@@ -2,10 +2,10 @@ import { JsonLd } from "@/app/components/json-ld";
 import { idolicSignature } from "../../../lib/fonts/idolic-signature";
 import { DownloadFont } from "../components/download-font";
 import { FontSection, FontSectionNote } from "../components/font-section";
-import { WriteLine } from "../components/write-line";
 import { fontJsonLd, fontMetadata } from "../lib/font-seo";
 import { LanguageLines } from "./components/language-lines";
 import { PenSpeed } from "./components/pen-speed";
+import { WeightedLine } from "./components/weighted-line";
 import { WrittenCharacters } from "./components/written-characters";
 import { WrittenName } from "./components/written-name";
 import { IDOLIC_SIGNATURE } from "./content/face";
@@ -31,9 +31,7 @@ export default function IdolicSignaturePage() {
             </FontSection>
 
             <FontSection id="write" title="Write something">
-                <div className="idolic-signature-type mt-8">
-                    <WriteLine label="Type in idolic Signature" spacing="-ml-[0.35em] w-[calc(100%+0.35em)] pl-[0.35em] pt-[0.3em] leading-[1.35]" />
-                </div>
+                <WeightedLine />
             </FontSection>
 
             <FontSection id="pen-speed" title="Pen speed">

@@ -12,8 +12,7 @@ export default function SeriesContent({ series }: { series: Series }) {
   return (
     <>
       <main
-        className="fixed inset-0 overflow-y-auto overscroll-y-contain bg-light-background dark:bg-dark-background text-light-foreground dark:text-dark-foreground"
-        style={{ scrollSnapType: "y mandatory" }}
+        className="photo-series relative -mt-[3rem] mx-[calc(50%-50vw)] text-light-foreground dark:text-dark-foreground"
       >
         <SeriesIntro
           title={series.title}

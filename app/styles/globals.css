@@ -152,6 +152,15 @@ ol li:not(:is(.skibidiwrapper ol li, .skibidiwrapper ul li, .markdown-rendered o
   .pen-stroke { animation: none; }
 }
 
+/* A photo series snaps the page itself from photo to photo, so the footer follows the last one. */
+html:has(.photo-series) {
+  scroll-snap-type: y mandatory;
+}
+
+html:has(.photo-series) #site-footer {
+  scroll-snap-align: end;
+}
+
 .text-color {
   color: var(--text-color);
 }

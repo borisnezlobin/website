@@ -1,5 +1,4 @@
 import getMetadata from "../../lib/metadata";
-import { idolicSignature } from "../../lib/fonts/idolic-signature";
 import { idolicSans } from "../../lib/fonts/idolic-sans";
 import { idolicSerif } from "../../lib/fonts/idolic-serif";
 import { FontListItem } from "./components/font-list-item";
@@ -16,7 +15,7 @@ export const metadata = getMetadata({
 
 export default function FontsPage() {
     return (
-        <main className={`pagepad ${idolicSerif.variable} ${idolicSans.variable} ${idolicSignature.variable}`}>
+        <main className={`pagepad ${idolicSerif.variable} ${idolicSans.variable}`}>
             <h1 className="idolic-signature-type text-5xl">Fonts.</h1>
             {[IDOLIC_SERIF, IDOLIC_SANS, IDOLIC_SIGNATURE].map((face) => (
                 <FontListItem

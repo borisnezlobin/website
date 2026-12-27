@@ -11,7 +11,7 @@ type Props = {
 export default function SeriesIntro({ title, description, count }: Props) {
   return (
     <section
-      className="snap-start h-[100svh] w-full flex flex-col items-center justify-center px-6 text-center"
+      className="relative snap-start h-[100svh] w-full flex flex-col items-center justify-center px-6 text-center"
       aria-label="Series intro"
     >
       <h1
