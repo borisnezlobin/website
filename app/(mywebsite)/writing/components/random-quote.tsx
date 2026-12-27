@@ -181,6 +181,9 @@ const quotes = [
     }, {
         text: "…with every guarantee of an honourable and distinguished future.",
         source: "Robert Louis Stevenson, Henry Jekyll’s Full Statement of the Case"
+    }, {
+        text: "Yes, I was bursting with a longing to be immortal.",
+        source: "Albert Camus, The Fall"
     }
 ];
 
