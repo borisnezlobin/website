@@ -32,19 +32,19 @@ const HiImBoris = () => {
                     fetchPriority="high"
                     decoding="async"
                     data-whale-hero
-                    className={`${NEGATIVE_IN_DARK} ${SETTLES_IN} pointer-events-none select-none absolute z-0 max-w-none w-[132%] md:w-[min(680px,90vw)] lg:w-[780px] left-1/4 -translate-x-1/2 md:-translate-x-[50%] bottom-[50%] md:bottom-[8%] print:hidden`}
+                    className={`${NEGATIVE_IN_DARK} ${SETTLES_IN} pointer-events-none select-none absolute z-0 max-w-none w-[132%] md:w-[min(680px,90vw)] lg:w-[780px] left-1/4 -translate-x-1/2 md:-translate-x-[50%] bottom-[72%] md:bottom-[8%] print:hidden`}
                 />
                 <p className={`${SETTLES_IN} md:hidden text-base relative left-[87px] bottom-[64px] emph z-10 rounded-t-lg px-4 py-1 print:z-20 print:!bg-transparent`}>
                     <span {...inkPart} className="emph">Hi, I&rsquo;m</span>
                 </p>
-                <h1 className={`${SETTLES_IN} md:hidden text-8xl relative left-[min(1rem,(100vw_-_100%)/2)] bottom-9 font-bold edo z-10 text-center rounded-lg px-4 pb-3 py-1 vectra`}>
-                    <span {...inkPart} className="vectra">Boris.</span>
+                <h1 className={`${SETTLES_IN} md:hidden text-8xl relative left-[min(1rem,(100vw_-_100%)/2)] bottom-9 font-bold edo z-10 text-center rounded-lg px-4 pb-3 py-1 idolic-signature-type`}>
+                    <span {...inkPart} className="idolic-signature-type">Boris.</span>
                 </h1>
                 <h1 className={`${SETTLES_IN} hidden md:block text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold edo z-10 text-center print:text-5xl print:mt-0 print:mb-1`}>
-                    <span {...inkPart} className="text-muted dark:text-muted dark font-normal text-4xl relative left-10">
+                    <span {...inkPart} className="text-muted dark:text-muted dark font-normal text-4xl relative left-4">
                         I&rsquo;m
                     </span>
-                    <span {...inkPart} className="vectra">
+                    <span {...inkPart} className="idolic-signature-type">
                         Boris.
                     </span>
                 </h1>

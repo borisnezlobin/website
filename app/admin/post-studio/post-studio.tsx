@@ -135,7 +135,7 @@ export function PostStudio({ articles }: { articles: StudioArticle[] }) {
         Promise.all([
             document.fonts.load("700 96px charter"),
             document.fonts.load("400 41px charter"),
-            document.fonts.load("54px vectra"),
+            document.fonts.load("54px 'idolic Signature'"),
         ]).catch(() => {}).finally(() => { if (alive) setFontsReady(true); });
         return () => { alive = false; };
     }, []);

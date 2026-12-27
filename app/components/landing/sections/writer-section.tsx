@@ -26,7 +26,7 @@ export function WriterSection({ articles }: { articles: ArticlePreview[] }) {
                 }`}
             >
                 <div className="flex flex-col items-start gap-6">
-                    <h2 className="vectra text-5xl md:text-8xl leading-none text-muted dark:text-muted-dark">
+                    <h2 className="idolic-signature-type text-5xl md:text-8xl leading-none text-muted dark:text-muted-dark">
                         I write things.
                     </h2>
                     <p className="max-w-4xl">

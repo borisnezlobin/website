@@ -122,7 +122,7 @@ const Footer = () => {
                 </p>
 
                 <p className="w-full pl-8">
-                    <span data-nosnippet className="vectra">Boris Nezlobin.</span>
+                    <span data-nosnippet className="idolic-signature-type">Boris Nezlobin.</span>
                 </p>
             </footer>
 

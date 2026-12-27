@@ -32,7 +32,7 @@ const INCA_STEPS = intComma(buildTrek(trailData as unknown as Trail).totals.tota
 const ENTRY_DELAY_SECONDS = { opening: 0, climb: 4, closing: 8 };
 
 export default async function Home() {
-    preload("/antro_vectra.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+    preload("/type/idolic-signature/idolicSignature-latin.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
     const [articles, photographs] = await Promise.all([getBlogs(), getPhotographs()]);
     const previewArticles = articles
         .filter((a) => a.category === "TECHNICAL")
@@ -54,7 +54,7 @@ export default async function Home() {
                     <HiImBoris />
                     <ScrollForMore className="print:hidden" />
                     <h2 className="text-xl sm:text-3xl text-left mt-16 md:mt-24 print:mt-4 print:mb-2">
-                        <AgeNoSSR /> <span className="vectra">years old</span>
+                        <AgeNoSSR /> <span className="idolic-signature-type">years old</span>
                     </h2>
                     <p className="max-w-3xl mt-4">
                         ...and counting. I’m a student at <span className="text-[#FDB414] bg-[#002676] dark:text-[#022675] dark:bg-[#FDB414] px-2 py-1 rounded text-xs">

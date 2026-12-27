@@ -53,7 +53,7 @@ function SeriesCard({ series }: { series: SeriesSummary }) {
         <footer className="absolute bottom-0 left-0 right-0 p-3">
           {/* Sits on the black gradient over the cover photo in both themes, so the
               red is pinned to the dark-theme stop rather than the page theme. */}
-          <span className="vectra text-3xl !text-primary-dark block leading-tight">
+          <span className="idolic-signature-type text-3xl !text-primary-dark block leading-tight">
             {series.title}
           </span>
           <span className="block text-sm !text-white/80 mt-0.5">

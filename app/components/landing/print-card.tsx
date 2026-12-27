@@ -40,7 +40,7 @@ export function PrintCard({ photo, rotation, offset, className = "" }: {
                 {/* Back — the title */}
                 <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-sm shadow-xl bg-white dark:bg-neutral-200 p-4 flex flex-col items-center justify-center">
                     <div className="w-full h-full bg-neutral-100 rounded-sm flex flex-col items-center justify-center gap-3 px-4">
-                        <p className="vectra text-lg md:text-xl text-neutral-800 text-center leading-snug">
+                        <p className="idolic-signature-type text-lg md:text-xl text-neutral-800 text-center leading-snug">
                             {photo.title}
                         </p>
                         <p className="text-xs text-neutral-500">

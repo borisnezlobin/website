@@ -4,34 +4,34 @@ import { useEffect } from "react";
 
 type Tune = { size: number; nudge: number; hoffset: number };
 
-// I tuned these by hand btw. one for each of the 26 Vectra letters innit
+// I tuned these by hand for Vectra. fonts-src/bn-text/display-proto/script2/drop_cap_tunes.py fits them to idolic Signature.
 const CONFIG: Record<string, Tune> = {
-    A: { size: 3.10, nudge: -0.48, hoffset: -0.22 },
-    B: { size: 3.10, nudge: 0.38, hoffset: -1.50 },
-    C: { size: 3.70, nudge: -0.57, hoffset: 0.00 },
-    D: { size: 3.10, nudge: -0.16, hoffset: -0.72 },
-    E: { size: 3.80, nudge: -0.47, hoffset: -0.26 },
-    F: { size: 3.10, nudge: -0.42, hoffset: -0.47 },
-    G: { size: 3.10, nudge: 0.51, hoffset: -0.15 },
-    H: { size: 3.00, nudge: -0.10, hoffset: 0.00 },
-    I: { size: 3.70, nudge: -0.48, hoffset: -0.53 },
-    J: { size: 3.10, nudge: -0.48, hoffset: -0.61 },
-    K: { size: 3.70, nudge: -0.89, hoffset: -0.26 },
-    L: { size: 3.60, nudge: -0.50, hoffset: 0.00 },
-    M: { size: 2.90, nudge: -0.70, hoffset: -0.92 },
-    N: { size: 3.10, nudge: -0.64, hoffset: -1.34 },
+    A: { size: 3.40, nudge: -0.49, hoffset: -0.23 },
+    B: { size: 2.95, nudge: 0.26, hoffset: -1.45 },
+    C: { size: 3.60, nudge: -0.57, hoffset: 0.00 },
+    D: { size: 3.10, nudge: -0.15, hoffset: -0.74 },
+    E: { size: 3.49, nudge: -0.46, hoffset: -0.25 },
+    F: { size: 3.03, nudge: -0.42, hoffset: -0.47 },
+    G: { size: 3.30, nudge: 0.50, hoffset: -0.16 },
+    H: { size: 3.45, nudge: -0.02, hoffset: -0.02 },
+    I: { size: 3.60, nudge: -0.62, hoffset: -0.55 },
+    J: { size: 2.87, nudge: -0.47, hoffset: -0.60 },
+    K: { size: 3.92, nudge: -0.90, hoffset: -0.27 },
+    L: { size: 3.66, nudge: -0.50, hoffset: 0.00 },
+    M: { size: 3.70, nudge: -0.52, hoffset: -0.90 },
+    N: { size: 3.80, nudge: -0.50, hoffset: -1.40 },
     O: { size: 3.70, nudge: -0.18, hoffset: -1.13 },
-    P: { size: 3.80, nudge: 0.23, hoffset: -0.32 },
-    Q: { size: 3.40, nudge: -0.14, hoffset: -1.00 },
-    R: { size: 3.10, nudge: 0.14, hoffset: -1.07 },
-    S: { size: 3.10, nudge: 0.40, hoffset: -0.34 },
-    T: { size: 3.60, nudge: -0.53, hoffset: -0.94 },
-    U: { size: 3.10, nudge: 0.54, hoffset: -0.11 },
-    V: { size: 3.50, nudge: 0.23, hoffset: -0.18 },
-    W: { size: 3.50, nudge: -0.14, hoffset: -0.24 },
-    X: { size: 3.90, nudge: -1.01, hoffset: -0.68 },
-    Y: { size: 3.60, nudge: 0.70, hoffset: -0.26 },
-    Z: { size: 3.60, nudge: 0.49, hoffset: -0.43 },
+    P: { size: 3.30, nudge: -0.05, hoffset: -0.30 },
+    Q: { size: 3.54, nudge: -0.15, hoffset: -1.01 },
+    R: { size: 3.20, nudge: 0.00, hoffset: -1.03 },
+    S: { size: 2.95, nudge: 0.41, hoffset: -0.33 },
+    T: { size: 3.40, nudge: -0.54, hoffset: -0.96 },
+    U: { size: 3.18, nudge: 0.40, hoffset: -0.11 },
+    V: { size: 3.50, nudge: -0.34, hoffset: -0.17 },
+    W: { size: 3.61, nudge: -0.14, hoffset: -0.24 },
+    X: { size: 4.12, nudge: -1.02, hoffset: -0.69 },
+    Y: { size: 3.40, nudge: -0.32, hoffset: -0.22 },
+    Z: { size: 3.70, nudge: 0.20, hoffset: -0.43 },
 };
 const DEFAULT_TUNE: Tune = { size: 3.1, nudge: 0, hoffset: 0 };
 const GAP_EM = 0.4;
@@ -50,7 +50,7 @@ function findFirstLetter(p: Element) {
 
 function buildCap(letter: string, tune: Tune, bodyPx: number): HTMLSpanElement | null {
     const fontPx = tune.size * bodyPx;
-    const font = `${fontPx}px 'vectra', serif`;
+    const font = `${fontPx}px 'idolic Signature', serif`;
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
     if (!ctx) return null;
@@ -71,7 +71,8 @@ function buildCap(letter: string, tune: Tune, bodyPx: number): HTMLSpanElement |
 
     const cw = canvas.width, chh = canvas.height;
     const alpha = ctx.getImageData(0, 0, cw, chh).data;
-    const rows = 48, thr = 128;
+    // Fine enough to catch strokes that thin to a hairline as the pen lifts.
+    const rows = 128, thr = 40;
     const re: number[] = [];
     for (let r = 0; r <= rows; r++) {
         const yy = Math.min(chh - 1, Math.round((r / rows) * chh));
@@ -182,7 +183,7 @@ export function BlogDropCap() {
     useEffect(() => {
         let cancelled = false;
         (async () => {
-            try { await document.fonts.load("48px vectra", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"); } catch { /* ignore */ }
+            try { await document.fonts.load("48px 'idolic Signature'", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"); } catch { /* ignore */ }
             if (cancelled) return;
             const root = document.querySelector(".blog-article");
             if (root) enhanceArticle(root);

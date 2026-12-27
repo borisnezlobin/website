@@ -26,7 +26,7 @@ export function HomePreviewLoop({ capture }: { capture: boolean }) {
         let disposed = false;
         canvas.width = FRAME.width;
         canvas.height = FRAME.height;
-        void Promise.all([document.fonts.load("bold 100px vectra"), document.fonts.load("44px charter")]).then(castHomeFilm).then((cast) => {
+        void Promise.all([document.fonts.load("bold 100px 'idolic Signature'"), document.fonts.load("44px charter")]).then(castHomeFilm).then((cast) => {
             if (disposed) return;
             const paint = createHomePainter(cast);
             const draw = (seconds: number) => paint(ctx, ((seconds % LOOP_SECONDS) + LOOP_SECONDS) % LOOP_SECONDS);

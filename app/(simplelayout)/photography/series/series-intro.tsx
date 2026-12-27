@@ -15,8 +15,8 @@ export default function SeriesIntro({ title, description, count }: Props) {
       aria-label="Series intro"
     >
       <h1
-        className="!text-primary dark:!text-primary-dark"
-        style={{ fontFamily: "Vectra", fontSize: "clamp(48px, 12vw, 144px)", lineHeight: 1.05, paddingTop: 8 }}
+        className="idolic-signature-type !text-primary dark:!text-primary-dark"
+        style={{ fontSize: "clamp(48px, 12vw, 144px)", lineHeight: 1.05, paddingTop: 8 }}
       >
         {title}
       </h1>

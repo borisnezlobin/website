@@ -10,7 +10,7 @@ export const metadata = getMetadata({
 export default function ContactPage() {
     return (
         <main className="mx-auto flex w-full max-w-5xl flex-col items-center gap-4 px-4 pb-24 pt-8 md:pt-12">
-            <h1 className="vectra text-center text-5xl">Say hi.</h1>
+            <h1 className="idolic-signature-type text-center text-5xl">Say hi.</h1>
             <ContactTuner />
         </main>
     );

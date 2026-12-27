@@ -38,7 +38,7 @@ export default function Gallery({ photos, series, selection, onOpenPhoto }: Prop
   return (
     <div className="min-h-screen bg-light-background dark:bg-dark-background text-light-foreground dark:text-dark-foreground">
       <header className="px-4 md:px-8 pt-4 md:pt-8 pb-2 flex items-baseline justify-between">
-        <h1 className="vectra text-3xl md:text-4xl">Photography</h1>
+        <h1 className="idolic-signature-type text-3xl md:text-4xl">Photography</h1>
         <span className="text-sm text-muted dark:text-muted-dark">
           {visiblePhotos.length} photos
         </span>

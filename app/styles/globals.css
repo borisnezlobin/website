@@ -43,15 +43,21 @@ body {
 /* A script face has no stand-in that looks or measures like it, so wait for it
    (briefly; it is preloaded where it matters) instead of swapping. */
 @font-face {
-  font-family: "vectra";
-  src: url("/antro_vectra.woff2") format("woff2");
+  font-family: "idolic Signature";
+  src: url("/type/idolic-signature/idolicSignature-latin.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: block;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DC, U+2002-200D, U+2010-2011, U+2013-2015, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+202F-2030, U+2032-2033, U+2039-203A, U+205F-2060, U+20AC, U+2122, U+2190, U+2192, U+2194, U+21A9, U+21D2, U+21D4, U+2212, U+2248, U+2260, U+2264-2265;
 }
 
-.vectra {
-  font-family: "vectra", sans-serif;
+@font-face {
+  font-family: "idolic Signature";
+  src: url("/type/idolic-signature/idolicSignature-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+100-130, U+132-151, U+154-17F, U+192, U+218-21B, U+237, U+2BC, U+300-304, U+306-308, U+30A-30C, U+312, U+326-328, U+335-338, U+400-401, U+403-408, U+40C-40E, U+410-451, U+453-458, U+45C-45E, U+490-491, U+2116;
 }
 
 @font-face {
@@ -116,7 +122,7 @@ ol li:not(:is(.skibidiwrapper ol li, .skibidiwrapper ul li, .markdown-rendered o
 }
 
 :root .idolic-signature-type {
-  --idolic-face: var(--font-idolic-signature), cursive;
+  --idolic-face: var(--font-idolic-signature, "idolic Signature"), cursive;
 }
 
 :root :is(.idolic-type, .idolic-sans-type, .idolic-signature-type),

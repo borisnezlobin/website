@@ -37,7 +37,7 @@ export function RequestPage({ standardSheetUrl }: { standardSheetUrl: string | n
             <section className="relative mx-auto grid w-full max-w-6xl items-center gap-16 px-4 pb-32 pt-[clamp(10rem,30vh,17rem)] sm:px-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
                 <section className="flex flex-col items-start gap-8">
                     <hgroup className="flex flex-col gap-4">
-                        <h1 className="vectra text-5xl sm:text-7xl lg:text-8xl leading-none text-muted [text-wrap:balance] dark:text-muted-dark">
+                        <h1 className="idolic-signature-type text-5xl sm:text-7xl lg:text-8xl leading-none text-muted [text-wrap:balance] dark:text-muted-dark">
                             Hire me
                         </h1>
                         <Tagline draft={draft} />

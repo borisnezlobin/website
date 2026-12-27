@@ -53,7 +53,7 @@ function buildFeats(incaSteps: string): Feat[] {
 export function DoStuffSection({ incaSteps }: { incaSteps: string }) {
     return (
         <section className="w-full max-w-6xl mx-auto px-8 pb-32 md:pb-48 print:hidden">
-            <h2 className="vectra text-5xl md:text-7xl leading-tight text-muted dark:text-muted-dark mb-12 md:mb-16">I do stuff.</h2>
+            <h2 className="idolic-signature-type text-5xl md:text-7xl leading-tight text-muted dark:text-muted-dark mb-12 md:mb-16">I do stuff.</h2>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-14 list-none">
                 {buildFeats(incaSteps).map((feat) => (
                     <li key={feat.id} className="md:even:mt-24">
@@ -70,7 +70,7 @@ function FeatItem({ feat }: { feat: Feat }) {
         <>
             {feat.figure && (
                 <span className="flex items-baseline gap-3 mb-3">
-                    <span className={`vectra leading-none text-primary ${figureSize(feat.figure)}`}>{feat.figure}</span>
+                    <span className={`idolic-signature-type leading-none text-primary ${figureSize(feat.figure)}`}>{feat.figure}</span>
                     <span className="text-muted dark:text-muted-dark">{feat.figureUnit}</span>
                 </span>
             )}

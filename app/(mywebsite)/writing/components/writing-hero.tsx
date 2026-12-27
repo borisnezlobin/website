@@ -42,7 +42,7 @@ const WritingHero = ({ flourish, sliced, category, title }: WritingHeroProps) =>
             ) : (
                 <h1 className="text-3xl mt-8 mb-6 font-normal text-center">
                     My&nbsp;
-                    <span className="text-5xl vectra relative">
+                    <span className="text-5xl idolic-signature-type relative">
                         Writing.
                         <InkscapeColoredSvg
                             strokeWidth={0.9}

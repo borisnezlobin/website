@@ -45,7 +45,7 @@ export function RoboticistSection() {
                 <div className="flex-1 flex flex-col gap-10">
                     <div className="flex flex-col md:flex-row md:items-end gap-4 md:gap-12">
                         <div className="flex flex-col items-start">
-                            <span className="vectra text-[5rem] md:text-[10rem] leading-none text-primary">
+                            <span className="idolic-signature-type text-[5rem] md:text-[10rem] leading-none text-primary">
                                 3x
                             </span>
                             <div className="flex flex-col gap-1 mt-2">
@@ -61,7 +61,7 @@ export function RoboticistSection() {
                             <span className="text-muted dark:text-muted-dark">
                                 Top
                             </span>
-                            <span className="vectra text-[2rem] leading-none text-primary">
+                            <span className="idolic-signature-type text-[2rem] leading-none text-primary">
                                 12
                             </span>
                             <span className="text-muted dark:text-muted-dark">

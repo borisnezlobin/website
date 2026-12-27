@@ -16,7 +16,7 @@ export default function LightboxInfo({ photo }: { photo: Photo }) {
           <h2
             // The lightbox always sits on a near-black scrim, so the red is pinned to the
             // dark-theme stop instead of tracking the page theme.
-            className="vectra text-3xl md:text-4xl !text-primary-dark"
+            className="idolic-signature-type text-3xl md:text-4xl !text-primary-dark"
             style={{ lineHeight: 1.5, paddingTop: 4 }}
           >
             {photo.title}

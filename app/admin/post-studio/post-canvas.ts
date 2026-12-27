@@ -218,7 +218,7 @@ export function drawComposition(ctx: CanvasRenderingContext2D, w: number, h: num
         ctx.beginPath(); ctx.moveTo(margin, uy); ctx.lineTo(margin + lw, uy); ctx.stroke();
         boxes.push({ l: margin / w, r: (margin + lw) / w, t: (ly - linkPx) / h, b: (ly + linkPx * 0.3) / h });
     }
-    ctx.font = `${SIG_PX}px vectra, serif`;
+    ctx.font = `${SIG_PX}px 'idolic Signature', serif`;
     ctx.fillStyle = text;
     ctx.fillText("Boris Nezlobin", margin, sigBaseline);
     const sigW = ctx.measureText("Boris Nezlobin").width;

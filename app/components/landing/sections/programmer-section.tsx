@@ -54,7 +54,7 @@ export function ProgrammerSection() {
                 }`}
             >
                 <div className="flex flex-col gap-10">
-                    <h2 className="vectra text-5xl md:text-7xl leading-tight text-muted dark:text-muted-dark">
+                    <h2 className="idolic-signature-type text-5xl md:text-7xl leading-tight text-muted dark:text-muted-dark">
                         Building things.
                     </h2>
                     <ProjectSpotlight />

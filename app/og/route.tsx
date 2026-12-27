@@ -1,7 +1,10 @@
 import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
+import { SIGNED_NAME } from './signed-name';
 
 export const runtime = 'edge';
+
+const SIGNATURE_PX_PER_UNIT = 60 / SIGNED_NAME.unitsPerEm;
 
 async function loadFont(origin: string, file: string): Promise<ArrayBuffer | null> {
     try {
@@ -19,10 +22,9 @@ export async function GET(request: NextRequest) {
 
     // Satori reads static TTF and OTF only, so the title takes idolic Serif's static Regular from the release, with
     // Charter behind it for characters idolic doesn't have yet.
-    const [idolic, charter, vectra] = await Promise.all([
+    const [idolic, charter] = await Promise.all([
         loadFont(origin, "type/idolic/idolicSerif-Regular.ttf"),
         loadFont(origin, "Charter Regular.ttf"),
-        loadFont(origin, "antro_vectra.otf"),
     ]);
 
     const title = params.get("title") || "Boris Nezlobin.";
@@ -39,7 +41,6 @@ export async function GET(request: NextRequest) {
     const fonts = [
         idolic && { name: 'idolic Serif', data: idolic, style: 'normal' as const },
         charter && { name: 'Charter', data: charter, style: 'normal' as const },
-        vectra && { name: 'Vectra', data: vectra, style: 'normal' as const },
     ].filter(Boolean) as { name: string; data: ArrayBuffer; style: 'normal' }[];
 
     return new ImageResponse(
@@ -61,12 +62,13 @@ export async function GET(request: NextRequest) {
                 </div>
 
                 <div tw="flex w-full justify-end">
-                    <span
-                        tw="text-6xl text-[#2b2b2b]"
-                        style={{ fontFamily: vectra ? 'Vectra' : 'idolic Serif, Charter' }}
+                    <svg
+                        viewBox={SIGNED_NAME.viewBox}
+                        width={SIGNED_NAME.width * SIGNATURE_PX_PER_UNIT}
+                        height={SIGNED_NAME.height * SIGNATURE_PX_PER_UNIT}
                     >
-                        Boris Nezlobin
-                    </span>
+                        <path d={SIGNED_NAME.outline} fill="#2b2b2b" />
+                    </svg>
                 </div>
             </div>
         ),

@@ -59,7 +59,7 @@ export default function SeriesSection({ photo, index, total, onOpenFullscreen }:
           {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </p>
         <h2
-          className="vectra !text-primary dark:!text-primary-dark leading-tight"
+          className="idolic-signature-type !text-primary dark:!text-primary-dark leading-tight"
           style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)", paddingTop: 4 }}
         >
           {photo.title}

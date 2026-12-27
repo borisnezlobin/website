@@ -33,7 +33,7 @@ export function ArtistSection({ photos }: { photos: PrintCardPhoto[] }) {
                     }`}
                 >
                     <div className="flex flex-col items-center w-full bottom-8 relative">
-                        <h2 className="vectra text-5xl md:text-8xl leading-none">
+                        <h2 className="idolic-signature-type text-5xl md:text-8xl leading-none">
                             Photography
                         </h2>
                         <p className="text-muted dark:text-muted-dark mt-6 max-w-2xl text-center px-8">

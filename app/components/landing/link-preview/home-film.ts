@@ -14,8 +14,8 @@ import { drawRisingWhale, riseWhale, RISE_CHAIN, type Clip, type WhaleRise } fro
 const PAGE_BACKGROUND = "#f5f5f5";
 const MUTED = "#707070";
 const SPIN_COLORS: SpinColors = { ink: "#6f6f6f", glow: "#39342e", red: "#cc2a26" };
-/** The hero's lockup: a small "I'm" in Charter beside "Boris." in Vectra, with the subtitle under it. */
-const NAME_FONT = "bold 196px vectra";
+/** The hero's lockup: a small "I'm" in Charter beside "Boris." in idolic Signature, with the subtitle under it. */
+const NAME_FONT = "bold 196px 'idolic Signature'";
 const GREETING_FONT = "44px charter";
 const LOCKUP = { baseline: 500, gap: 26, greetingRise: 34, subtitleY: 588 };
 /** The whale is as long as half the card and climbs from off the left edge to off the top right. */

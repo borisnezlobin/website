@@ -2,6 +2,10 @@ import { neighboursOf, thin, type Bitmap } from "./skeleton";
 
 /** Strokes this short off the end of a centre line are thinning noise, not pen strokes. */
 const SPUR_PX = 5;
+/** A centre line this short is a dot, which the pen taps instead of drawing. */
+const DOT_PX = SPUR_PX * 2;
+/** Ink a tap takes, so a dot dries and lifts off like any other stroke. */
+const TAP_INK = 8;
 /** Flying between strokes counts this much toward the pen's time per pixel, against 1 for inking. */
 const LIFT_COST = 0.45;
 
@@ -66,7 +70,17 @@ function components(map: Bitmap) {
         groups.push(group);
     });
     const leftmost = (group: number[]) => Math.min(...group.map((index) => index % map.width));
-    return groups.filter((group) => group.length > SPUR_PX * 2).sort((a, b) => leftmost(a) - leftmost(b));
+    return groups.sort((a, b) => leftmost(a) - leftmost(b));
+}
+
+/** Thinning and pruning can leave a round dot with a few stray pixels or none, so each dot's centre line becomes its deepest pixel. */
+function markDots(centre: Bitmap, solid: Bitmap) {
+    const depth = depthInside(solid);
+    for (const mark of components(solid)) {
+        if (mark.length <= DOT_PX || mark.filter((index) => centre.on[index]).length > DOT_PX) continue;
+        mark.forEach((index) => { centre.on[index] = 0; });
+        centre.on[mark.reduce((deepest, index) => (depth[index] > depth[deepest] ? index : deepest))] = 1;
+    }
 }
 
 type Walk = { map: Bitmap; seen: Uint8Array };
@@ -148,6 +162,11 @@ function trackOf(map: Bitmap, strokes: number[][]) {
             order.push(index);
             track.push({ x: p.x + map.left, y: p.y + map.top, ink, pen });
         });
+        if (stroke.length === 1) {
+            ink += TAP_INK;
+            pen += TAP_INK;
+            track.push({ ...track[track.length - 1], ink, pen });
+        }
     }
     return { track, order, inkAtSkeleton, totalInk: ink, totalPen: pen };
 }
@@ -223,6 +242,7 @@ export function traceSignature(text: string, font: string, baseline: { x: number
     const map: Bitmap = { width: raster.width, height: raster.height, left: raster.left, top: raster.top, on: Uint8Array.from(raster.alpha, (value) => (value > 110 ? 1 : 0)) };
     const centre = thin(map);
     pruneSpurs(centre);
+    markDots(centre, map);
     const { track, order, inkAtSkeleton, totalInk, totalPen } = trackOf(centre, strokesOf(centre));
     const solid: Bitmap = { ...map, on: Uint8Array.from(raster.alpha, (value) => (value > 0 ? 1 : 0)) };
     return {
