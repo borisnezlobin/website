@@ -1,0 +1,16 @@
+{
+    "words": { "name": "idolic Signature", "whale": "whale" },
+    "ticked": ["whale"],
+    "sets": [
+        { "label": "Latin", "rows": ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz", "ÀÂÆÇÉÈÊËÎÏÔŒÙÛÜàâæçéèêëîïôœùûüßñãőčłżş"] },
+        { "label": "Cyrillic", "rows": ["АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯҐІЇЄ", "абвгдеёжзийклмнопрстуфхцчшщъыьэюяґіїє"] },
+        { "label": "Figures and signs", "rows": ["0123456789", ".,:;…!?¿¡‘’“”«»-–—()[]/&@*%€$£#№+=§©→"] }
+    ],
+    "sentences": [
+        { "lang": "fr", "language": "French", "text": "Portez ce vieux whisky au juge blond qui fume." },
+        { "lang": "ru", "language": "Russian", "text": "Съешь ещё этих мягких французских булок." },
+        { "lang": "uk", "language": "Ukrainian", "text": "Чуєш їх, доцю, га? Кумедна ж ти!" },
+        { "lang": "pl", "language": "Polish", "text": "Zażółć gęślą jaźń." },
+        { "lang": "de", "language": "German", "text": "Zwölf Boxkämpfer jagen Viktor." }
+    ]
+}

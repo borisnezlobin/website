@@ -115,16 +115,35 @@ ol li:not(:is(.skibidiwrapper ol li, .skibidiwrapper ul li, .markdown-rendered o
   --idolic-face: var(--font-idolic-sans), sans-serif;
 }
 
-:root :is(.idolic-type, .idolic-sans-type),
-:root :is(.idolic-type, .idolic-sans-type) * {
+:root .idolic-signature-type {
+  --idolic-face: var(--font-idolic-signature), cursive;
+}
+
+:root :is(.idolic-type, .idolic-sans-type, .idolic-signature-type),
+:root :is(.idolic-type, .idolic-sans-type, .idolic-signature-type) * {
   font-family: var(--idolic-face);
   letter-spacing: normal;
   font-synthesis: none;
 }
 
 /* Browsers reset font-style on form controls, so buttons set in idolic follow the Italic switch on the specimen page. */
-:root :is(.idolic-type, .idolic-sans-type) :is(button, input, textarea) {
+:root :is(.idolic-type, .idolic-sans-type, .idolic-signature-type) :is(button, input, textarea) {
   font-style: inherit;
+}
+
+/* A pen stroke uncovering the ink along its line, at the pace the pen moved (fonts/idolic-signature/components/pen-writing.tsx). */
+.pen-stroke {
+  stroke-dasharray: 1 2;
+  animation: pen-stroke var(--pen-duration) var(--pen-pace) var(--pen-start) both;
+}
+
+@keyframes pen-stroke {
+  from { stroke-dashoffset: 1.02; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pen-stroke { animation: none; }
 }
 
 .text-color {

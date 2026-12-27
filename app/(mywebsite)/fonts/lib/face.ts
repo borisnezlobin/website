@@ -36,7 +36,8 @@ export type IdolicFace = {
     styles: FontStyleOption[];
     discretionaryLigature?: string;
     download: { zip: string; license: string; formats: string[] };
-    wordmarkDot: WordmarkDot;
+    /** Absent when the face joins its letters: a dot drawn apart would break the join after the ı. */
+    wordmarkDot?: WordmarkDot;
     film?: Film;
     posters: Poster[];
 };

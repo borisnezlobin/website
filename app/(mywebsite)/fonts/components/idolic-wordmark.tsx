@@ -18,6 +18,7 @@ export function IdolicName({ face }: { face: IdolicFace }) {
  */
 export function IdolicWordmark({ face, className = "" }: { face: IdolicFace; className?: string }) {
     const dot = face.wordmarkDot;
+    if (!dot) return <span className={`${face.typeClass} ${className}`}>idolic</span>;
     return (
         <span className={`${face.typeClass} ${className}`} aria-label="idolic" role="img">
             <span aria-hidden="true">

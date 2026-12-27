@@ -7,6 +7,7 @@ import { getNoteHTMLPath } from './utils/get-note-mdx-path';
 import { existsSync, readFileSync } from 'fs';
 import { fontSitemapEntry } from './(mywebsite)/fonts/lib/font-seo';
 import { IDOLIC_SERIF } from './(mywebsite)/fonts/idolic/content/face';
+import { IDOLIC_SIGNATURE } from './(mywebsite)/fonts/idolic-signature/content/face';
 import { IDOLIC_SANS } from './(mywebsite)/fonts/idolic-sans/content/face';
 
 type SitemapRoutes = MetadataRoute.Sitemap;
@@ -63,6 +64,7 @@ export default async function sitemap(): Promise<SitemapRoutes> {
         { url: `${SITE}/fonts` },
         fontSitemapEntry(IDOLIC_SERIF),
         fontSitemapEntry(IDOLIC_SANS),
+        fontSitemapEntry(IDOLIC_SIGNATURE),
         ...blogs.map((blog) => ({ url: `${SITE}/writing/${blog.slug}`, lastModified: blog.updatedAt })),
         ...notes,
         ...photos,
