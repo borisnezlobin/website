@@ -1,4 +1,5 @@
 import type { IdolicFace } from "../../lib/face";
+import { POSTERS } from "./posters";
 
 export const IDOLIC_SIGNATURE: IdolicFace = {
     name: "idolic Signature",
@@ -20,5 +21,5 @@ export const IDOLIC_SIGNATURE: IdolicFace = {
         { label: "Bold", style: { fontStyle: "normal", fontWeight: 700 } },
     ],
     download: { zip: "/type/idolic-signature/idolic-signature.zip", license: "/type/idolic-signature/LICENSE.txt", formats: ["font/ttf", "font/otf", "font/woff2"] },
-    posters: [],
+    posters: Object.values(POSTERS),
 };
