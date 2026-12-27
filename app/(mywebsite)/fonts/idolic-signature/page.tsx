@@ -27,8 +27,8 @@ export default function IdolicSignaturePage() {
             <WrittenName writing={NAME as unknown as Writing} />
 
             <div className={`${FONT_COLUMN} grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8`}>
-                <PosterFigure poster={POSTERS.hand} priority sizes="(min-width: 768px) 40vw, 100vw" className="md:col-span-5" />
-                <PosterFigure poster={POSTERS.ishmael} priority sizes="(min-width: 768px) 55vw, 100vw" className="md:col-span-7 md:mt-24" />
+                <PosterFigure poster={POSTERS.ishmael} priority sizes="(min-width: 768px) 55vw, 100vw" className="md:col-span-7" />
+                <PosterFigure poster={POSTERS.name} priority sizes="(min-width: 768px) 35vw, 100vw" className="md:col-span-4 md:col-start-9 md:mt-48" />
             </div>
 
             <FontSection id="download" title="Download" spacing="mt-20 md:mt-28">
@@ -50,9 +50,8 @@ export default function IdolicSignaturePage() {
                 </div>
             </FontSection>
 
-            <div className={`${FONT_COLUMN} mt-28 grid grid-cols-1 gap-6 md:mt-40 md:grid-cols-12 md:gap-8`}>
-                <PosterFigure poster={POSTERS.letter} sizes="(min-width: 768px) 55vw, 100vw" className="md:col-span-7" />
-                <PosterFigure poster={POSTERS.name} sizes="(min-width: 768px) 35vw, 100vw" className="md:col-span-4 md:col-start-9 md:mt-48" />
+            <div className={`${FONT_COLUMN} mt-28 grid grid-cols-1 md:mt-40 md:grid-cols-12 md:gap-8`}>
+                <PosterFigure poster={POSTERS.letter} sizes="(min-width: 768px) 65vw, 100vw" className="md:col-span-8 md:col-start-3" />
             </div>
 
             <FontSection id="character-set" title="Character set">
